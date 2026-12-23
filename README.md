@@ -126,7 +126,7 @@ python experiments/phase2d/generate_phase2d_figures.py
 - **Phase reports:** [Phase 1C-G](docs/METHODOLOGY.md) · [Phase 2A](docs/phase2a_tail_latency_report.md) · [Phase 2B](docs/phase2b_performance_boundaries_report.md) · [Phase 2C](docs/phase2c_concurrent_retrieval_report.md) · [Phase 2D](docs/phase2d_queueing_saturation_report.md)
 - **Complete figure collection (21 monochrome PNGs):** [Phase 2A](docs/figures/phase2a/) · [Phase 2B](docs/figures/phase2b/) · [Phase 2C](docs/figures/phase2c/) · [Phase 2D](docs/figures/phase2d/)
 - **Scripts & raw archives:** `experiments/{phase1c,phase2a,phase2b,phase2c,phase2d}/` · `results/{phase1c,phase2a,phase2b,phase2c,phase2d}/`
-- **Governance & metadata:** [RELEASE_MANIFEST.md](RELEASE_MANIFEST.md) · [PUBLICATION_READINESS.md](PUBLICATION_READINESS.md) · [docs/LIMITATIONS.md](docs/LIMITATIONS.md) · [docs/UPSTREAM_CONTRIBUTION.md](docs/UPSTREAM_CONTRIBUTION.md)
+- **Governance & metadata:** [PUBLICATION_CLAIMS.md](docs/PUBLICATION_CLAIMS.md) · [RELEASE_MANIFEST.md](RELEASE_MANIFEST.md) · [PUBLICATION_READINESS.md](PUBLICATION_READINESS.md) · [docs/LIMITATIONS.md](docs/LIMITATIONS.md) · [docs/UPSTREAM_CONTRIBUTION.md](docs/UPSTREAM_CONTRIBUTION.md)
 
 ---
 
