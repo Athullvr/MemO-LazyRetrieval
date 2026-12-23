@@ -1,0 +1,85 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /tmp/phase2a-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/phase2a-mem0-c
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, mock-3.17.0, anyio-4.16.0, huggingface_hub-2.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 62 items / 38 deselected / 24 selected
+
+tests/test_memory.py::test_async_memory_reset_clears_messages_table PASSED [  4%]
+tests/test_memory.py::test_async_read_apis_surface_attributed_to PASSED  [  8%]
+tests/test_memory.py::test_async_delete_nonexistent_memory_raises_error PASSED [ 12%]
+tests/test_memory.py::test_async_update_nonexistent_memory_raises_error PASSED [ 16%]
+tests/test_memory.py::test_async_update_propagates_vector_store_failure PASSED [ 20%]
+tests/test_memory.py::test_async_delete_memory_history_has_timestamps PASSED [ 25%]
+tests/test_memory.py::test_async_delete_all_continues_on_partial_failure PASSED [ 29%]
+tests/test_memory.py::TestProcessMetadataFiltersMerge::test_multiple_operators_same_key_merged PASSED [ 33%]
+tests/test_memory.py::TestProcessMetadataFiltersMerge::test_single_operator_still_works PASSED [ 37%]
+tests/test_memory.py::TestProcessMetadataFiltersMerge::test_multiple_keys_with_multiple_operators PASSED [ 41%]
+tests/test_memory.py::TestProcessMetadataFiltersMerge::test_and_same_key_different_operators_merged PASSED [ 45%]
+tests/test_memory.py::TestProcessMetadataFiltersMerge::test_and_same_key_three_operators_merged PASSED [ 50%]
+tests/test_memory.py::TestProcessMetadataFiltersMerge::test_and_mixed_keys_with_same_key_overlap PASSED [ 54%]
+tests/test_memory.py::TestProcessMetadataFiltersMerge::test_and_simple_equality_no_merge PASSED [ 58%]
+tests/test_memory.py::test_async_create_memory_stores_text_lemmatized PASSED [ 62%]
+tests/test_memory.py::TestPreserveCustomMetadata::test_update_preserves_custom_metadata PASSED [ 66%]
+tests/test_memory.py::TestPreserveCustomMetadata::test_update_with_new_metadata_overrides_existing PASSED [ 70%]
+tests/test_memory.py::TestPreserveCustomMetadata::test_update_preserves_actor_id_from_original PASSED [ 75%]
+tests/test_memory.py::TestPreserveCustomMetadata::test_async_update_preserves_custom_metadata PASSED [ 79%]
+tests/test_memory.py::TestAsyncDeleteAllEntityRace::test_async_delete_all_bulk_clears_entity_store PASSED [ 83%]
+tests/test_memory.py::test_async_procedural_memory_langchain_strips_code_blocks FAILED [ 87%]
+tests/test_memory.py::test_async_procedural_memory_default_path_without_langchain PASSED [ 91%]
+tests/test_memory.py::test_async_procedural_memory_langchain_list_content FAILED [ 95%]
+tests/test_memory.py::test_async_procedural_memory_empty_content_raises FAILED [100%]
+
+=================================== FAILURES ===================================
+__________ test_async_procedural_memory_langchain_strips_code_blocks ___________
+mem0/memory/main.py:3734: in _create_procedural_memory
+    from langchain_core.messages.utils import (
+E   ModuleNotFoundError: No module named 'langchain_core'
+
+The above exception was the direct cause of the following exception:
+tests/test_memory.py:1534: in test_async_procedural_memory_langchain_strips_code_blocks
+    await memory._create_procedural_memory(messages, metadata=metadata, llm=mock_langchain_llm)
+mem0/memory/main.py:3738: in _create_procedural_memory
+    raise ImportError(
+E   ImportError: langchain-core is required to pass a custom LLM to procedural memory. Install it with 'pip install langchain-core'.
+------------------------------ Captured log call -------------------------------
+ERROR    mem0.memory.main:main.py:3751 Error generating procedural memory summary: langchain-core is required to pass a custom LLM to procedural memory. Install it with 'pip install langchain-core'.
+_____________ test_async_procedural_memory_langchain_list_content ______________
+mem0/memory/main.py:3734: in _create_procedural_memory
+    from langchain_core.messages.utils import (
+E   ModuleNotFoundError: No module named 'langchain_core'
+
+The above exception was the direct cause of the following exception:
+tests/test_memory.py:1603: in test_async_procedural_memory_langchain_list_content
+    await memory._create_procedural_memory(
+mem0/memory/main.py:3738: in _create_procedural_memory
+    raise ImportError(
+E   ImportError: langchain-core is required to pass a custom LLM to procedural memory. Install it with 'pip install langchain-core'.
+------------------------------ Captured log call -------------------------------
+ERROR    mem0.memory.main:main.py:3751 Error generating procedural memory summary: langchain-core is required to pass a custom LLM to procedural memory. Install it with 'pip install langchain-core'.
+______________ test_async_procedural_memory_empty_content_raises _______________
+mem0/memory/main.py:3734: in _create_procedural_memory
+    from langchain_core.messages.utils import (
+E   ModuleNotFoundError: No module named 'langchain_core'
+
+The above exception was the direct cause of the following exception:
+tests/test_memory.py:1635: in test_async_procedural_memory_empty_content_raises
+    await memory._create_procedural_memory(
+mem0/memory/main.py:3738: in _create_procedural_memory
+    raise ImportError(
+E   ImportError: langchain-core is required to pass a custom LLM to procedural memory. Install it with 'pip install langchain-core'.
+------------------------------ Captured log call -------------------------------
+ERROR    mem0.memory.main:main.py:3751 Error generating procedural memory summary: langchain-core is required to pass a custom LLM to procedural memory. Install it with 'pip install langchain-core'.
+=========================== short test summary info ============================
+FAILED tests/test_memory.py::test_async_procedural_memory_langchain_strips_code_blocks
+FAILED tests/test_memory.py::test_async_procedural_memory_langchain_list_content
+FAILED tests/test_memory.py::test_async_procedural_memory_empty_content_raises
+================= 3 failed, 21 passed, 38 deselected in 0.85s ==================
+
+--- STDERR ---
+/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
