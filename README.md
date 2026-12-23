@@ -1,81 +1,139 @@
-# Lazy Materialization for Filtered FAISS Retrieval in Mem0
+# MemO-LazyRetrieval
 
-This independent systems-engineering study examines the cost of constructing results during filtered FAISS retrieval in Mem0. It preserves a prototype, tests, and measurements from a synthetic CPU workload. It is not an official Mem0 project or a claim of production performance.
+**Lazy Result Materialization for Filtered FAISS Retrieval in Mem0** — an independent ML systems research study characterizing sequential latency, allocation/GC overhead, performance boundaries, closed-loop concurrency, and open-loop queueing/saturation on controlled CPU workloads.
 
-## Motivation and approach
+> Not an official Mem0 project or a claim of production-wide performance. Credit for the underlying full-index recall correction belongs to [PR #7103](https://github.com/mem0ai/mem0/pull/7103) (xu-jia-ming) and [PR #7067](https://github.com/mem0ai/mem0/pull/7067) (rajatnagda45). No upstream acceptance or merge is implied.
 
-Mem0 [issue #6998](https://github.com/mem0ai/mem0/issues/6998) describes a recall problem: fetching only `2 * top_k` nearest neighbors before applying a metadata filter can miss eligible records farther down the ranking. [PR #7103](https://github.com/mem0ai/mem0/pull/7103) by xu-jia-ming and [PR #7067](https://github.com/mem0ai/mem0/pull/7067) by rajatnagda45 propose full-index candidate retrieval to address that problem. Credit for the recall correction belongs to those contributors.
+---
 
-This study evaluates a complementary optimization on top of that correction: inspect each ranked candidate's existing metadata first, and copy its payload and construct an output object only when the filter accepts it. It retains the full-index FAISS search and existing filter semantics. It does not itself provide the recall fix.
+## Executive Summary & Key Verified Findings
+
+Across **5 completed experimental phases** (`138` configuration pairs, **`663,913` executed primary calls**, **`932,392` offered/requested primary calls**, **`8,760` diagnostic/probe queries**, **`0` correctness violations**), lazy result materialization (**Variant C**) preserves exact filtered retrieval semantics against the **reconstructed PR #7103 full-index baseline (Baseline B)** while eliminating wasted Python object allocation and cyclic GC stalls:
+
+| Finding | Measured Result | Exact Scope & Boundary |
+|---|---|---|
+| Sequential P50 latency | **`16.29×`** (`25.586 → 1.571 ms`) | Phase 1C-G v2, `provider` 10k natural, 10% eligible, `top_k=10` (pooled median ratio) |
+| Traced Python peak allocation | **`−98.36%`** (`7.88 MB → 0.13 MB`) | `tracemalloc` peak above start; `OutputData` + shallow `dict.copy()`: `10,000 → 10` |
+| Max boundary P50 speedup | **`32.52×`** `[30.68×, 34.47×]` | Phase 2B paired geo-mean (`N=5`), `provider` 10k, 64 keys + 10 KB nested |
+| End-to-end `Memory.search` P50 | **`3.20×–3.40×`** (P99: `13.67×–16.99×`) | Phases 1C-G v2 / 2A / 2B, 10k natural, local CPU `all-MiniLM-L6-v2` |
+| Closed-loop concurrent RPS | **`159.99×`** provider (`C=16`) / **`11.94×`** `Memory.search` (`C=4`) | Phase 2C paired geo-mean (`N=5`), 10k natural (`20.7 → 3,309.4` / `17.0 → 203.0 req/s`) |
+| Open-loop sustainable capacity | **`150.0×`** provider (`W=16`) / **`13.3×`** `Memory.search` (`W=4`) | Phase 2D max tested rate passing all 6 median criteria (`20 → 3,000` / `15 → 200 req/s`) |
+
+All numbers derive from retained summaries indexed in [docs/CONSOLIDATED_RESEARCH_RESULTS.md](docs/CONSOLIDATED_RESEARCH_RESULTS.md).
+
+---
+
+## The Original Performance Problem
+
+In Mem0 [issue #6998](https://github.com/mem0ai/mem0/issues/6998), fetching only `2 * top_k` nearest neighbors before applying metadata filters caused recall loss. [PR #7103](https://github.com/mem0ai/mem0/pull/7103) proposed searching the full index (`fetch_k = ntotal`). However, reconstructing that correction on pinned Mem0 (`01e71093...`) eagerly allocates an `OutputData` Pydantic object and performs a **shallow** `payload.copy()` for *all* `ntotal` candidates before filtering — discarding 9,990 of 10,000 constructed outputs for `top_k = 10`.
+
+## Lazy Materialization Architecture
 
 ```mermaid
 flowchart LR
-  subgraph B[Baseline: reconstructed PR correction]
-    B1[Full-index FAISS search] --> B2[Copy and construct all candidate outputs]
-    B2 --> B3[Apply metadata filter and take top k]
+  subgraph B["Baseline B (reconstructed PR #7103)"]
+    B1[Full-index FAISS search] --> B2["Copy + construct all ntotal outputs"]
+    B2 --> B3["Apply filter & take top_k"]
   end
-  subgraph C[Lazy materialization]
-    C1[Full-index FAISS search] --> C2[Inspect ranked candidate metadata]
-    C2 --> C3[Filter; copy and construct accepted outputs]
-    C3 --> C4[Stop after top k accepted]
+  subgraph C["Variant C (lazy materialization)"]
+    C1[Full-index FAISS search] --> C2[Inspect ranked docstore metadata]
+    C2 --> C3["Copy + construct accepted only"]
+    C3 --> C4[Stop at top_k accepted]
   end
 ```
 
-The baseline is the PR #7103 **provider correction reconstructed on pinned Mem0 commit** `01e71093f862b7a76d83384433f7be3a955da06e`. It is neither an exact checkout of the PR nor a released Mem0 version. The lazy variant adds the [experimental patch](experiments/phase1c/1cf-lazy-materialization.patch).
+Frozen patch: [experiments/phase1c/1cf-lazy-materialization.patch](experiments/phase1c/1cf-lazy-materialization.patch) (SHA-256 `aea9ddaf...`, untouched across Phases 1–2D).
 
-## Primary results
+---
 
-Phase 1C-G v2 used synthetic text, 10% eligible records, top-10 retrieval, one CPU host, and local all-MiniLM embeddings. Each cell below is the median of 300 timed calls across three processes. Ratios use unrounded medians.
+## Consolidated Experimental Results
 
-| Workload | Baseline P50 | Lazy P50 | Speedup |
-|---|---:|---:|---:|
-| FAISS provider, 1k natural | 1.578 ms | 0.141 ms | 11.22x |
-| FAISS provider, 10k natural | 25.586 ms | 1.571 ms | 16.29x |
-| FAISS provider, 10k adversarial | 25.817 ms | 2.406 ms | 10.73x |
-| Memory.search, real embeddings, 1k natural | 10.782 ms | 9.012 ms | 1.20x |
-| Memory.search, real embeddings, 10k natural | 34.868 ms | 10.884 ms | 3.20x |
-| Memory.search, real embeddings, 10k adversarial | 35.315 ms | 12.247 ms | 2.88x |
+| Phase | Regime | Config Pairs | Offered | Executed | Diag / Probes | Correctness Fails |
+|---|---|---:|---:|---:|---:|---:|
+| Phase 1C-G v2 | Sequential validation (`1k, 10k`) | 14 | 8,400 | 8,400 | — | 0 |
+| Phase 2A | Tail latency & GC diagnosis | 10 | 100,000 | 100,000 | 7,600 | 0 |
+| Phase 2B | Performance boundaries | 35 | 70,000 | 70,000 | 1,160 | 0 |
+| Phase 2C | Closed-loop concurrent (`C=1–16`) | 35 | 44,000 | 44,000 | — | 0 |
+| Phase 2D | Open-loop queueing & saturation | 44 | 709,992 | 441,513* | — | 0 |
+| **Total** | **Non-double-counted primary** | **138** | **932,392** | **663,913** | **8,760** | **0** |
 
-Provider timing excludes embedding inference; `Memory.search` includes local CPU query inference and formatting. The [verification](PUBLICATION_READINESS.md#evidence-and-validation) records the underlying medians and historical rounding differences. The unfiltered provider control measured baseline/lazy P50 of 0.0530/0.0537 ms at 1k and 0.6583/0.6762 ms at 10k. These are local observations, not a concurrent throughput measurement.
+*\*Phase 2D: `436,787` `completed_ok` + `4,726` `timeout_exec` executed; `263,808` `rejected` + `4,671` `timeout_queue`; `0` errors, `0` unfinished.*
 
-In a separate 10k natural allocation probe, result-object constructions fell from 10,000 to 10 and the traced Python allocation peak fell from 7,880,957 to 129,261 bytes, approximately 98.36%. This is not a measurement of total process memory or FAISS native allocations. See [methodology and evidence](docs/METHODOLOGY.md).
+---
 
-## Correctness and testing
+## Sequential Latency, Allocation & GC Tail Latency
 
-Across 4,200 timed retrieval calls per variant, the recorded oracle checks passed and no paired result-order or score differences were observed. Boundary-score ties were treated as equivalent against the independent filtered NumPy oracle; this does not establish semantic relevance.
+Eager materialization pushes CPython's container counter past cyclic GC thresholds (`[700, 10, 10]`), triggering `222–421` Gen-2 collections per 1,000 10k calls (vs. **`0`** in Variant C) with `collected = 0`. Disabling GC solely for diagnosis dropped Baseline B's `Memory.search` 10k natural P99 from `210.2–212.1 ms → 36.1–44.6 ms` while Variant C barely shifted (`12.94–13.20 → 12.69–14.70 ms`).
 
-The local research notes report 40/40 revised focused tests per variant: 37 upstream-module tests, including a real-index behavioral replacement, plus three additional tests. The final 40/40 console output was not independently preserved. The unchanged lazy variant had one failure in a test that mocks the private `_parse_output` helper; the replacement tests public behavior. Async and metadata test timeouts remain unresolved, and comprehensive upstream compatibility is not established. See [upstream status](docs/UPSTREAM_CONTRIBUTION.md).
+![Phase 2A: P50, P95, and P99 Tail Latency Comparison](docs/figures/phase2a/fig1_percentile_comparison.png)
 
-## Method and reproduction
+![Phase 2A: Diagnostic GC Pause Overlay](docs/figures/phase2a/fig5_gc_diagnostics.png)
 
-Each configuration used three processes, 20 warmups per process, and 100 timed calls over 20 repeated queries; variant order was counterbalanced. The natural cohort was seeded; the adversarial cohort deliberately placed eligible records late in the ranking. Construction and model load were excluded from retrieval timings. The study used a single Linux CPU host, Python 3.12.16, and one thread each for OMP, OpenBLAS, and MKL. The [methodology](docs/METHODOLOGY.md) links the measurements and explains timing boundaries.
+---
 
-Reproduction requires a prepared pinned Mem0 source tree, the baseline and lazy patches, recorded dependency versions, and a separately obtained cached model. Corpus and embedding files were generated in `/tmp` and are not committed. No complete benchmark environment lock is available in this release. Follow [reproduction instructions](docs/REPRODUCIBILITY.md); turnkey or bitwise reproduction has not been demonstrated.
+## Performance Boundaries
 
-## Repository navigation
+Across **`0% → 100%` nonempty filter selectivity**, **`top_k = 1 → 100`**, and **`0 B → 4,096 B` / `4 → 64` top-level keys**, **no filtered crossover point was observed**:
+- `provider` P50 paired speedups spanned **`4.64×`** (`0.1%` adv) and **`4.93×`** (`0%` empty match) to **`18.80×`** (`50%` natural) and **`32.52×`** (`64` keys + 10 KB nested).
+- Shallow `dict.copy()` semantics kept `tracemalloc` peak flat across blob bytes (`7.89 MB`), while scaling `3×` from `4 → 64` keys (`7.01 → 21.01 MB`).
+- Variant C's remaining filtered latency correlated linearly with predicate scan depth (`r = 0.991`).
 
-- [Methodology and evidence index](docs/METHODOLOGY.md): claims, scripts, raw results, and manifests.
-- [Reproducibility](docs/REPRODUCIBILITY.md): source, environment, commands, hashes, and gaps.
-- [Limitations](docs/LIMITATIONS.md) and [upstream contribution status](docs/UPSTREAM_CONTRIBUTION.md).
-- [Experiments](experiments/phase1c/) and [preserved results](results/phase1c/): patches, test scripts, fixtures, and raw observations.
-- [Publication readiness](PUBLICATION_READINESS.md): privacy/rights audit results, integrity checks, and release status.
+![Phase 2B: Filter Selectivity Sweep](docs/figures/phase2b/fig1_selectivity_sweep.png)
 
-The complete earlier investigation and original Git history are preserved separately in a private local archive.
+---
 
-## Technical report
+## Concurrent Retrieval & Scalability
 
-*Optimizing Filtered Retrieval in Mem0: An Experimental Study of Lazy Result Materialization in FAISS*, by Athul V.R., is being prepared. Its intended location is `docs/technical-report.pdf`; the PDF is not yet available.
+Under closed-loop concurrency (`C = 1, 2, 4, 8, 16`), Variant C scales up to **`7.62` cores** (`provider-nat10`, `3,309.4 req/s`, `0` Gen-2 GC), while Baseline B stays pinned at **`1.04–1.06` cores** (`20.7 req/s`, P99 `1,729.6 ms`, `281` Gen-2 GC). With shared CPU MiniLM inference, Variant C peaks at **`C = 4`** (`203.0` vs. `17.0 req/s`, **`11.94×`**).
+
+![Phase 2C: Concurrent Throughput vs. Concurrency](docs/figures/phase2c/fig1_throughput_vs_concurrency.png)
+
+---
+
+## Open-Loop Serving & Sustainable Capacity
+
+Under independent fixed and Poisson arrivals with bounded queues and deadlines, Baseline B collapses past `15–25 req/s` with timeout storms (`up to 60%`) and Gen-2 GC pauses freezing even the in-process pacer (`gd99 = 109–1,109 ms`). Variant C delivers **`150.0×`** (`provider-nat10`), **`40.0×`** (`provider-adv10`), **`6.0×`** (`provider-sparse0p1`), **`13.3×`** (`mem0-real-nat10`), and **`11.3×`** (`mem0-real-adv10`) higher sustainable capacity — with **`0.0%` timeouts across all 220 runs**.
+
+![Phase 2D: Sustainable Open-Loop Throughput Capacity](docs/figures/phase2d/fig6_sustainable_capacity.png)
+
+![Phase 2D: Offered Load vs. Completed-in-Deadline Throughput](docs/figures/phase2d/fig1_offered_vs_completed_throughput.png)
+
+---
+
+## Correctness, Compatibility & Methodology
+
+- **Correctness:** **`0`** errors, timeouts (non-overload), oracle, payload, isolation, score, scope, or duplicate violations across all `663,913` executed primary calls (see [CONSOLIDATED_RESEARCH_RESULTS.md](docs/CONSOLIDATED_RESEARCH_RESULTS.md#6-correctness-negative-controls--observed-anomalies) for the two documented Phase 2B oracle notes and unfiltered tail noise).
+- **Async compatibility:** Historical Phase 1C-H3 timeout did **not** reproduce in the clean single venv; Original, B, and C all passed `21/21` non-langchain async/metadata tests, `5/5` search tests, and 16-way `AsyncMemory.search()` on real FAISS. Three optional `langchain-core` tests fail identically on all three variants.
+- **Methodology:** Counterbalanced independent subprocesses (`N = 5`, `df = 4` for Phases 2A–2D; `N = 3` for Phase 1C-G v2), pinned single-thread BLAS/OMP/MKL/PyTorch, offline CPU `all-MiniLM-L6-v2`, network blocked, dual SHA-256 checksums on every compressed archive.
+
+---
+
+## Reproduction Instructions
+
+External dependencies **not** bundled in this repository: pinned Mem0 checkout (`01e71093...`), synthetic corpus/embeddings (`memory-records.jsonl`, `embeddings-10000.npz`), and Hugging Face `all-MiniLM-L6-v2` cache (`HF_HUB_OFFLINE=1`). Full setup and pinned requirements are documented in [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
+
+```sh
+# Regenerate Phase 2D summary, manifest verification, and figures from committed archives
+python experiments/phase2d/analyze_phase2d.py
+python experiments/phase2d/generate_phase2d_figures.py
+```
+
+---
+
+## Research Artifact Index
+
+- **Canonical record:** [docs/CONSOLIDATED_RESEARCH_RESULTS.md](docs/CONSOLIDATED_RESEARCH_RESULTS.md) · **Critical review (1–2B):** [docs/consolidated_scientific_review.md](docs/consolidated_scientific_review.md)
+- **Phase reports:** [Phase 1C-G](docs/METHODOLOGY.md) · [Phase 2A](docs/phase2a_tail_latency_report.md) · [Phase 2B](docs/phase2b_performance_boundaries_report.md) · [Phase 2C](docs/phase2c_concurrent_retrieval_report.md) · [Phase 2D](docs/phase2d_queueing_saturation_report.md)
+- **Complete figure collection (21 monochrome PNGs):** [Phase 2A](docs/figures/phase2a/) · [Phase 2B](docs/figures/phase2b/) · [Phase 2C](docs/figures/phase2c/) · [Phase 2D](docs/figures/phase2d/)
+- **Scripts & raw archives:** `experiments/{phase1c,phase2a,phase2b,phase2c,phase2d}/` · `results/{phase1c,phase2a,phase2b,phase2c,phase2d}/`
+- **Governance & metadata:** [RELEASE_MANIFEST.md](RELEASE_MANIFEST.md) · [PUBLICATION_READINESS.md](PUBLICATION_READINESS.md) · [docs/LIMITATIONS.md](docs/LIMITATIONS.md) · [docs/UPSTREAM_CONTRIBUTION.md](docs/UPSTREAM_CONTRIBUTION.md)
+
+---
 
 ## Limitations
 
-The measurements cover a single host, synthetic records, one embedding model, and 1k/10k index sizes. They do not establish production performance, semantic retrieval quality, concurrent throughput, general thread safety, or async compatibility. FAISS still searches the full index and allocates its native result arrays. The inherited empty-payload filter behavior also prevents a general isolation claim. See [limitations](docs/LIMITATIONS.md).
+Single consumer laptop (`i5-13450HX`, hybrid P/E-cores); synthetic `1k`/`10k` immutable read-only workloads; concurrent mutation safety **not** established (`search()`/`insert()` do not acquire `self._lock`); GIL contention inferred from core scaling and GC rather than directly traced; Phase 2D's in-process pacer paused during Baseline B's Gen-2 GC (tracked separately as `gen_delay_ms`); isolated unfiltered bypass tail noise (`N = 5`, no multiplicity correction); async compatibility verified only within tested scope. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
-## Upstream contribution status
+## Upstream Attribution, Citation & License
 
-An initial discussion comment has been posted on PR #7103. No separate upstream PR has been submitted, and no acceptance or merge of this optimization is claimed. The prototype and its revised tests remain subject to human and upstream review.
-
-## Citation, licensing, and AI assistance
-
-Use [CITATION.cff](CITATION.cff) to cite the software and its research title. Original project materials that Athul V.R. owns and is authorized to license are offered under [Apache-2.0](LICENSE). Mem0-derived patches are subject to upstream Apache-2.0 terms and applicable notices; dependencies and model artifacts have their own terms. See [third-party notices](docs/THIRD_PARTY_NOTICES.md).
-
-Codex AI assistance was used for portions of the experimental code, tests, benchmark tooling, and documentation. Human review and independent verification remain necessary.
+Cite via [CITATION.cff](CITATION.cff). Original project materials owned and authorized by Athul V.R. are licensed under [Apache-2.0](LICENSE); Mem0-derived patches follow upstream Apache-2.0 terms and notices ([docs/THIRD_PARTY_NOTICES.md](docs/THIRD_PARTY_NOTICES.md)). Recall-correction credit belongs to [PR #7103](https://github.com/mem0ai/mem0/pull/7103) and [PR #7067](https://github.com/mem0ai/mem0/pull/7067). No upstream PR has been submitted or accepted.
