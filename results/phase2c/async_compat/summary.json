@@ -119,25 +119,31 @@
   {
     "variant": "orig",
     "suite": "async_memory_real_faiss",
-    "rc": 1,
+    "rc": 0,
     "timed_out": false,
-    "wall_s": 0.777,
-    "out": ""
+    "wall_s": 0.753,
+    "log": "results/phase2c/async_compat/orig__async_memory_real_faiss.log",
+    "out": "{\"source_sha256\": \"d3ea8cf2240bd9d3c4a8a33b222350297e2dc11bffc3ddddf80d6b06df5e159d\", \"concurrent_calls\": 16, \"all_identical\": true, \"result_count\": 5, \"matches_oracle\": true, \"expected_count\": 5, \"wall_s\": 0.013}",
+    "note": "Initial v1 smoke failed (TypeError: await on synchronous AsyncMemory.from_config); superseded by passing v2 run captured in log."
   },
   {
     "variant": "baseline_b",
     "suite": "async_memory_real_faiss",
-    "rc": 1,
+    "rc": 0,
     "timed_out": false,
-    "wall_s": 0.738,
-    "out": ""
+    "wall_s": 0.745,
+    "log": "results/phase2c/async_compat/baseline_b__async_memory_real_faiss.log",
+    "out": "{\"source_sha256\": \"5fd5b5190c8f94b2403d8841b58ed97b3893d8ba6754ccd14f28855a7efab7d5\", \"concurrent_calls\": 16, \"all_identical\": true, \"result_count\": 5, \"matches_oracle\": true, \"expected_count\": 5, \"wall_s\": 0.0153}",
+    "note": "Initial v1 smoke failed (TypeError: await on synchronous AsyncMemory.from_config); superseded by passing v2 run captured in log."
   },
   {
     "variant": "lazy_c",
     "suite": "async_memory_real_faiss",
-    "rc": 1,
+    "rc": 0,
     "timed_out": false,
-    "wall_s": 0.749,
-    "out": ""
+    "wall_s": 0.734,
+    "log": "results/phase2c/async_compat/lazy_c__async_memory_real_faiss.log",
+    "out": "{\"source_sha256\": \"fad20340301a1c3c55e9919ae6a6afe2ddacb94180650ab2bc85aef19350007e\", \"concurrent_calls\": 16, \"all_identical\": true, \"result_count\": 5, \"matches_oracle\": true, \"expected_count\": 5, \"wall_s\": 0.0085}",
+    "note": "Initial v1 smoke failed (TypeError: await on synchronous AsyncMemory.from_config); superseded by passing v2 run captured in log."
   }
 ]
