@@ -1,0 +1,673 @@
+{
+  "phase": "phase2a-tail-latency",
+  "generated_utc": "2026-12-23T08:53:42Z",
+  "base_release_commit": "bebbcb338812bbedfe8de767f4e3843dde2c83a7",
+  "branch": "research/phase2a-tail-latency",
+  "pinned_mem0_commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+  "source_b_sha256": "5fd5b5190c8f94b2403d8841b58ed97b3893d8ba6754ccd14f28855a7efab7d5",
+  "source_c_sha256": "fad20340301a1c3c55e9919ae6a6afe2ddacb94180650ab2bc85aef19350007e",
+  "runner_sha256": "f59681d0687554b769788604330ac227b802c634791547c03150ef4c1e4b4341",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "benchmark_python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+  "cpu_model": "13th Gen Intel(R) Core(TM) i5-13450HX",
+  "logical_cpus": 16,
+  "mem_total": "16061644 kB",
+  "packages": {
+    "numpy": "2.5.5",
+    "faiss-cpu": "1.16.1",
+    "pydantic": "2.14.4",
+    "qdrant-client": "1.20.1",
+    "sentence-transformers": "5.7.0",
+    "torch": "2.16.0",
+    "openai": "2.54.0",
+    "posthog": "8.19.1",
+    "sqlalchemy": "2.1.10",
+    "requests": "2.34.2",
+    "matplotlib": "3.11.2"
+  },
+  "threads": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "design": {
+    "primary_repetitions": 5,
+    "primary_rounds_per_process": 50,
+    "timed_calls_per_process": 1000,
+    "warmup_calls_per_process": 20,
+    "top_k": 10,
+    "eligibility_percent": 10,
+    "counterbalancing": "B/C order alternated by (config_index + run_index) mod 2",
+    "gc_mode_primary": "default (gc.collect() once before warm-up, normal automatic GC during measurement)",
+    "diagnostics_gc_modes": [
+      "default with gc.callbacks",
+      "disabled during timed window"
+    ]
+  },
+  "raw_files": [
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-b-run1.json",
+      "sha256": "5f04e8a54e91c2dc2a5b8f341cde3df732b7ea7c12c5dd02e8208699bfd26c7c",
+      "bytes": 271811
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-b-run2.json",
+      "sha256": "a27f867f55d102360a249991de6ea047153fa52450015784bc46031cf40b58d7",
+      "bytes": 271943
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-b-run3.json",
+      "sha256": "94a65ed38a871647317d3ae10ccd186a8f390a33c6b57738a3f8097f3324d154",
+      "bytes": 271961
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-b-run4.json",
+      "sha256": "7beb05006fcb3cd8f9d5d0c0c261c94ac7ee5aee02f3ee5bf900c5e0b3588000",
+      "bytes": 271976
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-b-run5.json",
+      "sha256": "e13d6b51761b337cef2449ea9976847d205050eaf853cb34c170104fd25d7548",
+      "bytes": 271756
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-c-run1.json",
+      "sha256": "f4f58f5f6cd94433ddfc03bdcd3a907c3d7911914b0b2b9e6a8f46d173e54f1d",
+      "bytes": 271723
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-c-run2.json",
+      "sha256": "fd0dbb7c18862b27359f904027a33d0c5e50fd0de5c5e667ecfce632c2a8cd04",
+      "bytes": 271694
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-c-run3.json",
+      "sha256": "85e34ae0bfd66393e7775887cf50a4c12e3a667adf39c21d875061cbea0a9b56",
+      "bytes": 271533
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-c-run4.json",
+      "sha256": "2ed504c8fa2f84fbf17203b94dfa7ed44dd7330f04d804af3b5f944ac4ddb0f5",
+      "bytes": 271584
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-adversarial-scope-c-run5.json",
+      "sha256": "d0a89d85ecd440300e4b6ffe2dcf84464ff0fe7e3fbf57cac57482f50ba700cc",
+      "bytes": 270471
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-b-run1.json",
+      "sha256": "1499f36ac9e7160b653c54b38bfda3e00956974b9d06e05b77e84f2daa803b05",
+      "bytes": 271518
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-b-run2.json",
+      "sha256": "1e48fe05d8b6e5941af120f248d1fbfd99fe07145204c5d08109fc5167431f44",
+      "bytes": 271519
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-b-run3.json",
+      "sha256": "4960fe2012bd61dcb0a75ebfb832deab25a478c3364b2d37c23723ef3830a885",
+      "bytes": 271496
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-b-run4.json",
+      "sha256": "2235f4abbfb001f839596e8a6401b0bff75022938f211fa9627e6f5497e6ec9d",
+      "bytes": 271502
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-b-run5.json",
+      "sha256": "4875ebb078b68c2499c43a91650981881e0536e394c03e17de2d347ced42b3f6",
+      "bytes": 271533
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-c-run1.json",
+      "sha256": "675d5a7f8488825e152b76f73b50236a02bcc0c192042a3221d3dfd8061fc621",
+      "bytes": 270898
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-c-run2.json",
+      "sha256": "ca0d6449f3fd4cee6af987125524fdf10b891f75c0dc7dd796475666183d1481",
+      "bytes": 270865
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-c-run3.json",
+      "sha256": "a3f5246bccfa0fa492c54e5834736da5b139859434d078609cbf45f5165bff5b",
+      "bytes": 271177
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-c-run4.json",
+      "sha256": "5fe9a52ac9b761ebc1ae59b964154c6a9fdf4b1a933bf16b21ede68d39188fa2",
+      "bytes": 270859
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-1000-natural-scope-c-run5.json",
+      "sha256": "dc246c807c497c679afd0a1ad505a1f5cfb3ab344f192c69862c1e59a42a3afb",
+      "bytes": 270879
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-b-run1.json",
+      "sha256": "d21d0efd55a6febfc9d45afce28445d25fa901ca65b41bb2fc2100411ba03486",
+      "bytes": 272062
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-b-run2.json",
+      "sha256": "6750a96e8812b9310bd898ca59c81e986c649c5ba56b6ca14b17c24a2a5b4704",
+      "bytes": 271958
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-b-run3.json",
+      "sha256": "dbaf526e5b8b788fd107ea8d0601fff8dedb15b78dc6d3bac4231a67bc3fa9ba",
+      "bytes": 272085
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-b-run4.json",
+      "sha256": "1cd27e47d0d3ca4a4a9776b0f21f287152d834b564cf10237e32d58f5947ab7d",
+      "bytes": 272092
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-b-run5.json",
+      "sha256": "34c3be6da470159e41b8266fd1333ae1d7db9478d1047833155299f3b4410aec",
+      "bytes": 272054
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-c-run1.json",
+      "sha256": "14d64a78d0e5d6349dbcf1ed9514a1a8248ac53597fe6e2babf4b24f165fe73c",
+      "bytes": 271491
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-c-run2.json",
+      "sha256": "b3999aff3277800f720b50f756fdf2c5f4b2601fb395f5816dfedb7fdce45587",
+      "bytes": 271484
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-c-run3.json",
+      "sha256": "ef25c148bad3b55246feeab374903c1a055c1828047385aa080e3b281fbe2bf1",
+      "bytes": 271790
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-c-run4.json",
+      "sha256": "acee5d882bfd03b74720df54bebab232cffb8d44b77a57a4ad1b71856c123d0c",
+      "bytes": 272016
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-adversarial-scope-c-run5.json",
+      "sha256": "6980677f93122dbce78144485838fb4b4f2360e73b0a0f994ba91b67498a60f2",
+      "bytes": 271586
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-b-run1.json",
+      "sha256": "1e446e90bba28fc08dc4a384cc7468535adfa172af359bbc193d9efc416a9ac5",
+      "bytes": 271701
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-b-run2.json",
+      "sha256": "ca6732e08f5503c393abfe82e20ef7440f21c0c8b5247d5f01fc0e2fe45298a5",
+      "bytes": 271700
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-b-run3.json",
+      "sha256": "ef2942b6d37009a1b4d7441e5dd6536cd588759a6ba0af12d8677814e043fdea",
+      "bytes": 271785
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-b-run4.json",
+      "sha256": "1c6b8f5cb09974071c17ddbdde3d5b0de58870f0be3d385796b3330ccfa198e8",
+      "bytes": 271991
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-b-run5.json",
+      "sha256": "b7112e810635d911fc5b202da0b5d64da35fadcabd20c70c6dac4a18a0ff8b58",
+      "bytes": 271860
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-c-run1.json",
+      "sha256": "82fc1d0838fb172def4ecb13b5133ec9b630bdbfbf0d41310bc19d879696103d",
+      "bytes": 271247
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-c-run2.json",
+      "sha256": "655b75f59703809b462af067f740d038afe441623257503f4741d93ac3587dec",
+      "bytes": 271293
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-c-run3.json",
+      "sha256": "c828290dbbe707cd1b9d347b2688fce4f93579e3e4e94c3ead9bf943185ce7c6",
+      "bytes": 271333
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-c-run4.json",
+      "sha256": "ddbdd217cd590645d1113c753df3bc4a8c8adb2a1b9fe59cf7bcf89fedbe6695",
+      "bytes": 271473
+    },
+    {
+      "path": "results/phase2a/raw/mem0-real-10000-natural-scope-c-run5.json",
+      "sha256": "ba6c8a7eac3eb1cea42c8bbf740b3fc3860ac80734ca9425fa2bad0fc3db155c",
+      "bytes": 271470
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-b-run1.json",
+      "sha256": "89fcc26458104af2b401ed9c4a8c1db880ad6b0398d547f1e6d3dd0c11ae5a2f",
+      "bytes": 279184
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-b-run2.json",
+      "sha256": "bc5893423f44495437c0f7a255e0e75b5f79c9dc30f914369d50e4768a510878",
+      "bytes": 279187
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-b-run3.json",
+      "sha256": "49a63cfa739c249f82325f3f068539bd96e614f595c01f8371ddac5e26d1efcd",
+      "bytes": 279184
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-b-run4.json",
+      "sha256": "203a7f9d5c6dcc647e22037c4311dc2cf6e4d3ac56a7014f6de31feb1f3c8316",
+      "bytes": 279186
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-b-run5.json",
+      "sha256": "6a0716818c01b34c8d35b13e4b10578a342f17c7a4c7952665741de85da18099",
+      "bytes": 279191
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-c-run1.json",
+      "sha256": "0c0a138b7c891a27b8b0efa793b137d5dc53b3450c939d865d1304f832de8f2d",
+      "bytes": 278153
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-c-run2.json",
+      "sha256": "124afc0d79e3224c7ac31c5729149fa20cae8ceb06004e399552f65a11f84a7e",
+      "bytes": 278152
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-c-run3.json",
+      "sha256": "c4f2b8c4f67d3202c7ca641cdc3d97342de34fdc33ff662c8ff98bf4cf09ddfc",
+      "bytes": 278148
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-c-run4.json",
+      "sha256": "90a74411728ed576979dc4640c4993b92604558cb59690714f4a077865daad29",
+      "bytes": 278151
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-adversarial-scope-c-run5.json",
+      "sha256": "f455000760f3bcb6422c5bd5fbc919774a6c74b32c43868c3dfc3a1b5589373e",
+      "bytes": 278155
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-b-run1.json",
+      "sha256": "97081804611804224524d5686608d26d1d9b123ef68b355cc85543dacb181b9a",
+      "bytes": 276941
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-b-run2.json",
+      "sha256": "68eca370f96b18210472b999e13447c21c74026fc640a82cfb589466530e726e",
+      "bytes": 276940
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-b-run3.json",
+      "sha256": "da0457c6af823e9ccecd6e27a9f45cceb6d2a46fa807f5806b0b4447984ea5bb",
+      "bytes": 276938
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-b-run4.json",
+      "sha256": "be02a515e8b110daacb06927390a7735334af179dffc6fc70d599fcb4bccf0c8",
+      "bytes": 276940
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-b-run5.json",
+      "sha256": "f061c5893dfe3e121de5c65eb1945b48bd8cd8912ea1f5b1f88f4fd81eb7f0f1",
+      "bytes": 276933
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-c-run1.json",
+      "sha256": "4a8b7d19a36ae622700fa2017a1f1ebe6e2bf3a22d0a186a27ac3bed71b86ecc",
+      "bytes": 276937
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-c-run2.json",
+      "sha256": "64fbcac1626c8773d575e8c890465fbfeab1587c676e649bfb39ccfe2422d5df",
+      "bytes": 276973
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-c-run3.json",
+      "sha256": "ef656410f6d32ddcb21dd871e8857dc7a399a36d262a2717aef4312d94b71551",
+      "bytes": 276936
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-c-run4.json",
+      "sha256": "d9b1bf3082c3416071902598be15dedb3d6b2290d5105896ffee46adf6190db5",
+      "bytes": 276940
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-none-c-run5.json",
+      "sha256": "d8ba806f38aa95f19c8c850d65f4d8688d9d850209ebdddb11f5cf95950095b6",
+      "bytes": 276941
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-b-run1.json",
+      "sha256": "07f7fe5d37952d09975163df636d1e984226ca2beb6c0076c750ec03aee0b168",
+      "bytes": 278729
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-b-run2.json",
+      "sha256": "196a2943e0ae74bf6e00d7f1473922c500aced58ba6c93ae1bda5e2eb0c003a2",
+      "bytes": 278729
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-b-run3.json",
+      "sha256": "b2bce94ca1716c1c609a68c58252b2995ab77591c580b0dae8611a523ca4e3ae",
+      "bytes": 278730
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-b-run4.json",
+      "sha256": "02e17c9b504a5821ca1c14dca6d23530fdd1156aec214ea0e07ee38b3810fa38",
+      "bytes": 278735
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-b-run5.json",
+      "sha256": "efb9a00119aa10456efd9193b871623897524fd83186cc9de6b559e5240740e7",
+      "bytes": 278733
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-c-run1.json",
+      "sha256": "da16ba001a5bd6152af90bb7be520f181cca702d7d64dc5d8eb22afe1bbd7c60",
+      "bytes": 277702
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-c-run2.json",
+      "sha256": "42321187ae05dac8da6b2a3a0dcb69d5354f760995cd44c2a97d3dacc36cb438",
+      "bytes": 277697
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-c-run3.json",
+      "sha256": "9e133c45c8e6c12c470b9df2c68242a1c68586768fa0248ae8fd772b29bfbac2",
+      "bytes": 277696
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-c-run4.json",
+      "sha256": "cbef26f799e2854df86d4cfdaf7376f0ba876397352aa8426c274154186b8c49",
+      "bytes": 277704
+    },
+    {
+      "path": "results/phase2a/raw/provider-1000-natural-scope-c-run5.json",
+      "sha256": "bf4649a2b0b2214aca79ad67c5dcebbc6b82e74ab2084b3a25edb22ad069aae4",
+      "bytes": 277698
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-b-run1.json",
+      "sha256": "a49ca91433d27f9b4fd5cb1e9123b7037385994928b445cd0b09eeacf919c543",
+      "bytes": 279972
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-b-run2.json",
+      "sha256": "71f0463e3077869c85cedbbf16dcc2e0cade78c9d852237a817fbb7f7bdbc8cf",
+      "bytes": 279968
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-b-run3.json",
+      "sha256": "3074b59ef2b2d9da1a75f45d48db20a17a7388fe8f0c61c2b09a577aaba28402",
+      "bytes": 279969
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-b-run4.json",
+      "sha256": "288481bee979c6a0a4164bf5447498ee0cfb863225fc90f9bde3e474efe64e1b",
+      "bytes": 279968
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-b-run5.json",
+      "sha256": "ddba0c676326d39065325f4ecfe7dc0cdd20f7eb3c829a6fcc300f92f91c0678",
+      "bytes": 279966
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-c-run1.json",
+      "sha256": "547730b6d547c83094776e9a7de70e4cc2384e6d4852e0b51bbf1f6f5e6f2c9f",
+      "bytes": 278964
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-c-run2.json",
+      "sha256": "a8712f395036b2c46dfcf18ecbf79a9ef839bae296224c6cd00174b41656798f",
+      "bytes": 278957
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-c-run3.json",
+      "sha256": "1cb0876e9fa0f3b1809d4e6af57da56dd976ede4281fca1b3571000e44a848bb",
+      "bytes": 278955
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-c-run4.json",
+      "sha256": "21385960109631a82ad0d8fbb8e6cf9e847d6e241900b8dff87fef7904c074d7",
+      "bytes": 278960
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-adversarial-scope-c-run5.json",
+      "sha256": "ab9df146fbccfdf4dbe2846d6c2baf1966a4cbbbc0d80decd3696d4e8e8d51c0",
+      "bytes": 278951
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-b-run1.json",
+      "sha256": "2b0ecfc5586ed2ed21a9c6fd35646e17c11f2c1ee715539c230458c6f31cfd22",
+      "bytes": 277997
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-b-run2.json",
+      "sha256": "a15fb97b8c13a4152c7812836c57c49e2675712218c9b546ced644e7d869ea27",
+      "bytes": 278005
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-b-run3.json",
+      "sha256": "c97c2b5c60bbb3cdadfbc64965293ea8f256a9638bc4bdec2cff7b28b9341d04",
+      "bytes": 278014
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-b-run4.json",
+      "sha256": "e6d7e14ff10386773598c3f78591e039090016a63afb1471f3ffce697d6b1b4e",
+      "bytes": 278009
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-b-run5.json",
+      "sha256": "c3ddc3c979e36f8d7eaea5ee0f8c3107f2d07eedddbcf3bcfcfc2e570a72b622",
+      "bytes": 278003
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-c-run1.json",
+      "sha256": "7026d9926c8820c5cd02a23533fc1ac53c94e2e9cd9427c7b5d0f2a5bfbfbfc7",
+      "bytes": 278002
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-c-run2.json",
+      "sha256": "846423c01fc4696292918c365c3638fbf36a441aaf466b14adf53bed78c2adca",
+      "bytes": 278006
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-c-run3.json",
+      "sha256": "3783a4f0e234d38b4b2f4c11c363f1f34b757ca875ffdb0eddab9d882217aad2",
+      "bytes": 278009
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-c-run4.json",
+      "sha256": "aac18e75a03fe6f75eeffa37115b0d471b6d351160e5dba8e80435ba86bc0d6d",
+      "bytes": 278014
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-none-c-run5.json",
+      "sha256": "8d29b0e5604bf8c16c098057f8305b0ae50f7e7f8ff2e41a0892b0e677e23ac2",
+      "bytes": 278000
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-b-run1.json",
+      "sha256": "d8ed35fda7e36502259174e8cfce685023182f90d8714950244d2a4844abe79a",
+      "bytes": 279907
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-b-run2.json",
+      "sha256": "e2d3845d3cc35ce0e40e6bf856c0decef37a2645e7d79f89eeecedf2cbf76c29",
+      "bytes": 279910
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-b-run3.json",
+      "sha256": "3e13cf29531f415835c8e1146b6353cd662bdb13e40f31103d9a0a992219ff05",
+      "bytes": 279916
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-b-run4.json",
+      "sha256": "3d1c6c5d6c1f2a53b35e2b721dae17114c8c1479403468c2107655f65986c6fb",
+      "bytes": 279917
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-b-run5.json",
+      "sha256": "11dc2291aa5177c28a99d5b0bc6454a8429b318c50d0be64202bd9d9701aa262",
+      "bytes": 279913
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-c-run1.json",
+      "sha256": "d223685def7f84fa202fcf9afe02213d55338dbd1ca44ff29715165847efed31",
+      "bytes": 278902
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-c-run2.json",
+      "sha256": "2a5fd420c89cf13012c8738e059087eb7f626cc621879deb42987c7c561d0b16",
+      "bytes": 278897
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-c-run3.json",
+      "sha256": "e3e981cf11a2027d81b74633a95639e8d179c08a4aaa99ea0b11c285e3755b2b",
+      "bytes": 278903
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-c-run4.json",
+      "sha256": "3ee52ecb6a89f501216496c6c69df24f99cbb89999d3c698cc42f49d65c27f9c",
+      "bytes": 278904
+    },
+    {
+      "path": "results/phase2a/raw/provider-10000-natural-scope-c-run5.json",
+      "sha256": "964eb339d6f13f59c17c0395c8ad0e6b4ada448447c323421ac3d172947eeeb4",
+      "bytes": 278898
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-mem0-real-10000-natural-scope-gc_default-b-run1.json",
+      "sha256": "cc5d36927c228df6e634a6380c77c939703938df94cabc9c77d4de3601024ead",
+      "bytes": 3542504
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-mem0-real-10000-natural-scope-gc_default-b-run2.json",
+      "sha256": "8e517ff0fd8dc7e918f51cfdb523a5075a824809ea1859deed6795906dac1946",
+      "bytes": 3542512
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-mem0-real-10000-natural-scope-gc_default-c-run1.json",
+      "sha256": "86ba33d5e3b442d0a7f1ab3f87b87097e856b9893347a7202498956b2a7f3998",
+      "bytes": 85351
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-mem0-real-10000-natural-scope-gc_default-c-run2.json",
+      "sha256": "a54d36f15cd9728f8b4d3931a82fde51c8cf71df5ab1fa373b9dd84207de7f28",
+      "bytes": 85352
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-mem0-real-10000-natural-scope-gc_disabled-b-run1.json",
+      "sha256": "68fe081b008ffb8cfd67af006304db5a90fce0981ab7ef9021f7cad0f67b58cb",
+      "bytes": 83628
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-mem0-real-10000-natural-scope-gc_disabled-b-run2.json",
+      "sha256": "36ae0aabaed6ebfd161c9691dcca833a157e5ac3c1d1b204778ec91f74f0d12c",
+      "bytes": 83726
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-mem0-real-10000-natural-scope-gc_disabled-c-run1.json",
+      "sha256": "987e9853a122d95cec18f91f64aa701037c5483019b2257cc3f4fd1ae48216b9",
+      "bytes": 83536
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-mem0-real-10000-natural-scope-gc_disabled-c-run2.json",
+      "sha256": "e1ac43a74514acea81007bfb21a6ea17d04af9cb3dd36d3a1e4a6c6b9d4b92ac",
+      "bytes": 83705
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-adversarial-scope-gc_default-b-run1.json",
+      "sha256": "b7ccbbd48768c82a6699ab62064377b02e635cb68f2cf82c15b2007bb07ccf11",
+      "bytes": 3544827
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-adversarial-scope-gc_default-b-run2.json",
+      "sha256": "50963e93131f81521fe13027da3c3710175a2083f7330e9601996d295da49ef5",
+      "bytes": 3544826
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-adversarial-scope-gc_default-c-run1.json",
+      "sha256": "5847babe9e4e3790c393085eb651ca0e75c80f56fd6432a0dc81d0aca5731372",
+      "bytes": 85762
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-adversarial-scope-gc_default-c-run2.json",
+      "sha256": "62aa79df440b8c4584af4350595e8bf6abb5b923030d689d157a632e8bc5ab5f",
+      "bytes": 85759
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-adversarial-scope-gc_disabled-b-run1.json",
+      "sha256": "19117266a73c463e1d43053b825b2d3ab832eedbd51bfa20c68e038bdb49919e",
+      "bytes": 86067
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-adversarial-scope-gc_disabled-b-run2.json",
+      "sha256": "0b02c4fc1a788915d3b65e9d39a6a10e5402ca7552459d3562407e008d572d6d",
+      "bytes": 86066
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-adversarial-scope-gc_disabled-c-run1.json",
+      "sha256": "88687584d96f3f7aefc313d0e7e1eae93261f46dc47494dc53039b604367354c",
+      "bytes": 85764
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-adversarial-scope-gc_disabled-c-run2.json",
+      "sha256": "9dc8be3bad0ca86c6e662ec9bd81e7a007bed2b16099af7fbe159ade3f51dded",
+      "bytes": 85768
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-natural-scope-gc_default-b-run1.json",
+      "sha256": "b6e17a2827613f756e8f84939c2d3fadbbb501ec1bcfbd7f6de25efb93a20f7a",
+      "bytes": 3544802
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-natural-scope-gc_default-b-run2.json",
+      "sha256": "8256d26c0c654087f29762f61fbfe27c25aa29eb36e3706497aaa4d33516fa21",
+      "bytes": 3544813
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-natural-scope-gc_default-c-run1.json",
+      "sha256": "de2ba78a7c801808472c498e6579636c7f0be8ee0cccb27209ac9ac81446b520",
+      "bytes": 85727
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-natural-scope-gc_default-c-run2.json",
+      "sha256": "e576e8bfb208a2c4995fb9debe54084de9e61806a5859400cb4e0b0c2a92c9c6",
+      "bytes": 85743
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-natural-scope-gc_disabled-b-run1.json",
+      "sha256": "52320bd3571d29183572cb412e44ed42e60be5997235918fefdfc88755359eda",
+      "bytes": 86045
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-natural-scope-gc_disabled-b-run2.json",
+      "sha256": "cd7858f9e838a7329caa76b7dc7d32bf6753bd9a43ff1ff27e8ec7e51c894206",
+      "bytes": 86043
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-natural-scope-gc_disabled-c-run1.json",
+      "sha256": "0fbee2a1c93c968c9ca22935f961a2c8d6c7be67580ff866b96e360d2c8912eb",
+      "bytes": 85748
+    },
+    {
+      "path": "results/phase2a/diagnostics/diag-provider-10000-natural-scope-gc_disabled-c-run2.json",
+      "sha256": "38488386d2e870177d1699bbb1513258b7edfc08c277b33b7f5e842e5a5ea7ab",
+      "bytes": 85737
+    }
+  ],
+  "last_updated_utc": "2026-12-23T09:31:49Z",
+  "last_suite": "diagnostics",
+  "last_suite_wall_s": 266.82
+}
