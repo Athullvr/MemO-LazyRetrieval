@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -41,10 +42,18 @@ plt.rcParams.update(
 )
 
 
+def _load_json_any(path: Path) -> dict:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
+    return json.loads(path.read_text())
+
+
 def load_pooled_lats(pattern_prefix: str) -> np.ndarray:
     vals = []
-    for p in sorted(RAW_DIR.glob(f"{pattern_prefix}-run*.json")):
-        d = json.loads(p.read_text())
+    files = sorted(RAW_DIR.glob(f"{pattern_prefix}-run*.json.gz")) or sorted(RAW_DIR.glob(f"{pattern_prefix}-run*.json"))
+    for p in files:
+        d = _load_json_any(p)
         vals.extend(c["latency_ns"] / 1e6 for c in d["calls"])
     return np.asarray(vals, dtype=np.float64)
 
@@ -222,8 +231,11 @@ def fig4_per_process(summary: dict):
 def fig5_gc_diagnostics():
     # Use diag-provider-10000-natural-scope-gc_default-b-run1.json and gc_disabled counterpart
     def load_diag(name: str):
+        p_gz = DIAG_DIR / f"{name}.gz"
+        if p_gz.exists():
+            return _load_json_any(p_gz)
         p = DIAG_DIR / name
-        return json.loads(p.read_text()) if p.exists() else None
+        return _load_json_any(p) if p.exists() else None
 
     b_on = load_diag("diag-provider-10000-natural-scope-gc_default-b-run1.json")
     b_off = load_diag("diag-provider-10000-natural-scope-gc_disabled-b-run1.json")
