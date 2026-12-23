@@ -1,0 +1,52 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /tmp/phase2a-venv/bin/python
+cachedir: .pytest_cache
+rootdir: /tmp/phase2c-mem0-orig
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, mock-3.17.0, anyio-4.16.0, huggingface_hub-2.8.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 35 items
+
+tests/vector_stores/test_faiss.py::test_create_col PASSED                [  2%]
+tests/vector_stores/test_faiss.py::test_insert PASSED                    [  5%]
+tests/vector_stores/test_faiss.py::test_search PASSED                    [  8%]
+tests/vector_stores/test_faiss.py::test_search_with_filters PASSED       [ 11%]
+tests/vector_stores/test_faiss.py::test_search_with_filters_overfetch_not_truncated PASSED [ 14%]
+tests/vector_stores/test_faiss.py::test_delete PASSED                    [ 17%]
+tests/vector_stores/test_faiss.py::test_update PASSED                    [ 20%]
+tests/vector_stores/test_faiss.py::test_update_missing_id_returns_false_without_writing PASSED [ 22%]
+tests/vector_stores/test_faiss.py::test_update_cannot_recreate_a_vector_deleted_during_the_update PASSED [ 25%]
+tests/vector_stores/test_faiss.py::test_get PASSED                       [ 28%]
+tests/vector_stores/test_faiss.py::test_list PASSED                      [ 31%]
+tests/vector_stores/test_faiss.py::test_list_uninitialized_index_returns_nested_list PASSED [ 34%]
+tests/vector_stores/test_faiss.py::test_col_info PASSED                  [ 37%]
+tests/vector_stores/test_faiss.py::test_delete_col PASSED                [ 40%]
+tests/vector_stores/test_faiss.py::test_normalize_L2 PASSED              [ 42%]
+tests/vector_stores/test_faiss.py::TestSafeUnpickler::test_safe_unpickler_allows_basic_types PASSED [ 45%]
+tests/vector_stores/test_faiss.py::TestSafeUnpickler::test_safe_unpickler_blocks_os_system PASSED [ 48%]
+tests/vector_stores/test_faiss.py::TestSafeUnpickler::test_safe_unpickler_blocks_subprocess PASSED [ 51%]
+tests/vector_stores/test_faiss.py::TestSafeUnpickler::test_safe_unpickler_blocks_eval PASSED [ 54%]
+tests/vector_stores/test_faiss.py::TestSafeUnpickler::test_safe_unpickler_blocks_arbitrary_modules PASSED [ 57%]
+tests/vector_stores/test_faiss.py::TestSafePickleLoad::test_safe_pickle_load_with_valid_file PASSED [ 60%]
+tests/vector_stores/test_faiss.py::TestSafePickleLoad::test_safe_pickle_load_blocks_malicious_file PASSED [ 62%]
+tests/vector_stores/test_faiss.py::TestValidateDocstoreStructure::test_valid_structure PASSED [ 65%]
+tests/vector_stores/test_faiss.py::TestValidateDocstoreStructure::test_invalid_tuple_length PASSED [ 68%]
+tests/vector_stores/test_faiss.py::TestValidateDocstoreStructure::test_invalid_docstore_type PASSED [ 71%]
+tests/vector_stores/test_faiss.py::TestValidateDocstoreStructure::test_invalid_index_to_id_type PASSED [ 74%]
+tests/vector_stores/test_faiss.py::TestValidateDocstoreStructure::test_invalid_docstore_key_type PASSED [ 77%]
+tests/vector_stores/test_faiss.py::TestValidateDocstoreStructure::test_invalid_index_to_id_key_type PASSED [ 80%]
+tests/vector_stores/test_faiss.py::TestFAISSSecurityIntegration::test_faiss_saves_as_json PASSED [ 82%]
+tests/vector_stores/test_faiss.py::TestFAISSSecurityIntegration::test_faiss_loads_json_preferentially PASSED [ 85%]
+tests/vector_stores/test_faiss.py::TestFAISSSecurityIntegration::test_faiss_blocks_malicious_pickle_on_load PASSED [ 88%]
+tests/vector_stores/test_faiss.py::TestFAISSSecurityIntegration::test_faiss_migrates_legacy_pickle_to_json PASSED [ 91%]
+tests/vector_stores/test_faiss.py::TestFAISSSecurityIntegration::test_delete_col_removes_json_and_pkl PASSED [ 94%]
+tests/vector_stores/test_faiss.py::TestCosineNormalization::test_cosine_ranks_by_angle_not_magnitude PASSED [ 97%]
+tests/vector_stores/test_faiss.py::TestCosineNormalization::test_cosine_normalizes_on_insert_and_search PASSED [100%]
+
+============================== 35 passed in 0.88s ==============================
+
+--- STDERR ---
+/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))

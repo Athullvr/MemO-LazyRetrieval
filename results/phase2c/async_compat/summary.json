@@ -1,0 +1,143 @@
+[
+  {
+    "variant": "orig",
+    "suite": "memory_async_and_metadata",
+    "rc": 1,
+    "timed_out": false,
+    "wall_s": 1.548,
+    "log": "results/phase2c/async_compat/orig__memory_async_and_metadata.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "orig",
+    "suite": "memory_search",
+    "rc": 0,
+    "timed_out": false,
+    "wall_s": 1.035,
+    "log": "results/phase2c/async_compat/orig__memory_search.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "orig",
+    "suite": "faiss_module",
+    "rc": 0,
+    "timed_out": false,
+    "wall_s": 1.345,
+    "log": "results/phase2c/async_compat/orig__faiss_module.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "baseline_b",
+    "suite": "memory_async_and_metadata",
+    "rc": 1,
+    "timed_out": false,
+    "wall_s": 1.307,
+    "log": "results/phase2c/async_compat/baseline_b__memory_async_and_metadata.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "baseline_b",
+    "suite": "memory_search",
+    "rc": 0,
+    "timed_out": false,
+    "wall_s": 1.025,
+    "log": "results/phase2c/async_compat/baseline_b__memory_search.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "baseline_b",
+    "suite": "faiss_module",
+    "rc": 1,
+    "timed_out": false,
+    "wall_s": 1.305,
+    "log": "results/phase2c/async_compat/baseline_b__faiss_module.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "lazy_c",
+    "suite": "memory_async_and_metadata",
+    "rc": 1,
+    "timed_out": false,
+    "wall_s": 1.28,
+    "log": "results/phase2c/async_compat/lazy_c__memory_async_and_metadata.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "lazy_c",
+    "suite": "memory_search",
+    "rc": 0,
+    "timed_out": false,
+    "wall_s": 1.009,
+    "log": "results/phase2c/async_compat/lazy_c__memory_search.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "lazy_c",
+    "suite": "faiss_module",
+    "rc": 1,
+    "timed_out": false,
+    "wall_s": 1.306,
+    "log": "results/phase2c/async_compat/lazy_c__faiss_module.log",
+    "tail": [
+      "/tmp/phase2a-venv/lib/python3.12/site-packages/pytest_asyncio/plugin.py:306: PytestDeprecationWarning: The configuration option \"asyncio_default_fixture_loop_scope\" is unset.",
+      "The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to \"function\" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: \"function\", \"class\", \"module\", \"package\", \"session\". Set it to \"fixture-scope\" to keep the current behavior.",
+      "  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))"
+    ]
+  },
+  {
+    "variant": "orig",
+    "suite": "async_memory_real_faiss",
+    "rc": 1,
+    "timed_out": false,
+    "wall_s": 0.777,
+    "out": ""
+  },
+  {
+    "variant": "baseline_b",
+    "suite": "async_memory_real_faiss",
+    "rc": 1,
+    "timed_out": false,
+    "wall_s": 0.738,
+    "out": ""
+  },
+  {
+    "variant": "lazy_c",
+    "suite": "async_memory_real_faiss",
+    "rc": 1,
+    "timed_out": false,
+    "wall_s": 0.749,
+    "out": ""
+  }
+]

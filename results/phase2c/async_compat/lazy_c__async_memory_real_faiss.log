@@ -1,0 +1,7 @@
+RC=0 WALL=0.734s
+OUT:
+{"source_sha256": "fad20340301a1c3c55e9919ae6a6afe2ddacb94180650ab2bc85aef19350007e", "concurrent_calls": 16, "all_identical": true, "result_count": 5, "matches_oracle": true, "expected_count": 5, "wall_s": 0.0085}
+ERR:
+The 'faiss' vector store does not support keyword search. Hybrid (BM25) scoring will be disabled and search will use semantic similarity only. To enable hybrid search, switch to a store with keyword_search support (e.g. qdrant, elasticsearch, pgvector).
+Failed to load spaCy lemma model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
+Failed to load spaCy full model: spaCy is not installed. Install it with: pip install mem0ai[nlp]
