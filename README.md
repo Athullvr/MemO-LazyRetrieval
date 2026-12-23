@@ -58,7 +58,7 @@ Reproduction requires a prepared pinned Mem0 source tree, the baseline and lazy 
 - [Reproducibility](docs/REPRODUCIBILITY.md): source, environment, commands, hashes, and gaps.
 - [Limitations](docs/LIMITATIONS.md) and [upstream contribution status](docs/UPSTREAM_CONTRIBUTION.md).
 - [Experiments](experiments/phase1c/) and [preserved results](results/phase1c/): patches, test scripts, fixtures, and raw observations.
-- [Publication readiness](PUBLICATION_READINESS.md): outstanding licensing, safety, and release decisions.
+- [Publication readiness](PUBLICATION_READINESS.md): privacy/rights audit results, integrity checks, and release status.
 
 The complete earlier investigation and original Git history are preserved separately in a private local archive.
 

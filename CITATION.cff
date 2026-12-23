@@ -2,10 +2,12 @@ cff-version: 1.2.0
 message: "Please cite this research software when using its materials."
 type: software
 title: "Optimizing Filtered Retrieval in Mem0: An Experimental Study of Lazy Result Materialization in FAISS"
+license: Apache-2.0
+repository-code: "https://github.com/Athullvr/MemO-LazyRetrieval"
 authors:
   - family-names: V.R.
     given-names: Athul
 identifiers:
   - type: other
-    value: memo-LazyRetrieval
-    description: Project name
+    value: MemO-LazyRetrieval
+    description: Repository name
