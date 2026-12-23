@@ -105,6 +105,8 @@ def fig3_speedup_ratio(s: dict):
             ("sparse0p1", "0.1% Adversarial", ":", "^", "#777777"),
             ("unfiltered", "Unfiltered ctrl", "-.", "d", "#999999"),
         ]:
+            if f"{mode}-{wl}-c1" not in s["comparisons"]:
+                continue
             ys = [s["comparisons"][f"{mode}-{wl}-c{c}"]["throughput_ratio_c_over_b"]["geo_mean"] for c in CONCS]
             ax.plot(CONCS, ys, linestyle=ls, marker=mk, color=col, linewidth=1.35, markersize=5, label=lbl)
         ax.axhline(1.0, color="#000000", linewidth=0.7, linestyle=":")
