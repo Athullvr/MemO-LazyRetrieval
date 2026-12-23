@@ -115,19 +115,21 @@ def fig3_queue_vs_service(s: dict):
     for ax, var, vtitle in zip(axes, ("pr7103", "lazy"), ("Baseline B (PR #7103)", "Variant C (Lazy)")):
         qvals = [s["configs"][k][var]["pooled"]["queue_all_ms"]["p95"] or 0.0 for k, _ in picks]
         svals = [s["configs"][k][var]["pooled"]["service_all_ms"]["p95"] or 0.0 for k, _ in picks]
-        ax.barh(y, svals, color="#333333", edgecolor="#000000", linewidth=0.5, label="Service P95 (ms)")
-        ax.barh(y, qvals, left=svals, color="#BBBBBB", edgecolor="#000000", linewidth=0.5, hatch="///", label="Queueing P95 (ms)")
+        ax.barh(y, svals, color="#333333", edgecolor="#000000", linewidth=0.5, label="Marginal Service P95 (ms)")
+        ax.barh(y, qvals, left=svals, color="#BBBBBB", edgecolor="#000000", linewidth=0.5, hatch="///", label="Marginal Queueing P95 (ms)")
+        max_tot = max(sv + qv for sv, qv in zip(svals, qvals))
+        ax.set_xlim(0, max_tot * 1.24)
         for i, (sv, qv) in enumerate(zip(svals, qvals)):
             tot = sv + qv
-            ax.text(tot + max(tot * 0.02, 1.5), i, f"{tot:.1f}", va="center", fontsize=7.5)
+            ax.text(tot + max_tot * 0.018, i, f"{tot:.1f}", va="center", fontsize=7.5)
         ax.set_yticks(y)
         ax.set_yticklabels([lbl for _, lbl in picks])
         ax.invert_yaxis()
-        ax.set_xlabel("Latency (ms) — P95 component breakdown")
+        ax.set_xlabel("Latency (ms) — stacked marginal P95s")
         ax.set_title(vtitle)
         ax.grid(True, axis="x")
-        ax.legend(fontsize=8, loc="lower right", frameon=True)
-    fig.suptitle("Phase 2D: Queueing vs. Service Latency (P95) Across Load Regimes", fontsize=11.5, fontweight="bold")
+        ax.legend(fontsize=7.5, loc="lower right", frameon=True)
+    fig.suptitle("Phase 2D: Marginal Queueing vs. Service P95 Across Load Regimes (note: different x-scales)", fontsize=11.0, fontweight="bold")
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(FIG_DIR / "fig3_queue_vs_service_latency.png")
     plt.close(fig)
