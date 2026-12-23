@@ -1,0 +1,9 @@
+test_concurrent_read_only_searches (__main__.LazyMaterializationContractTests.test_concurrent_read_only_searches) ... ok
+test_empty_collection_and_tied_scores (__main__.LazyMaterializationContractTests.test_empty_collection_and_tied_scores) ... ok
+test_filtered_matches_beyond_old_top_k_times_two_window (__main__.LazyMaterializationContractTests.test_filtered_matches_beyond_old_top_k_times_two_window) ... ok
+test_unfiltered_branch_and_filter_list_semantics (__main__.LazyMaterializationContractTests.test_unfiltered_branch_and_filter_list_semantics) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK

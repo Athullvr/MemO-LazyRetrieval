@@ -1,0 +1,537 @@
+{
+  "phase": "1cg-realistic-validation-v2",
+  "generated_at_utc": "2026-12-21T16:34:03.260739+00:00",
+  "measurement_code": {
+    "project_git_commit_before_v2_runs": "acfe5a5039fa2e297818b44fe04b0fc97e76d400",
+    "pinned_mem0_commit": "01e71093f862b7a76d83384433f7be3a955da06e",
+    "pr7103_source_sha256": "5fd5b5190c8f94b2403d8841b58ed97b3893d8ba6754ccd14f28855a7efab7d5",
+    "lazy_source_sha256": "fad20340301a1c3c55e9919ae6a6afe2ddacb94180650ab2bc85aef19350007e",
+    "harness_sha256": "8b154f9764f6fa9518c7faa5fcd09b9a16a605e437032238891e487a368c6e8d",
+    "allocation_harness_sha256": "f68b96fd0e9eae7c0fcc1f185bd3bd61a066fa6eec87999277ebd31086ac4117",
+    "summary_harness_sha256": "e5895cb3ba4d3bb11f3a842cd284b3d30cedbc7e0a75099477a54d2113b447e0",
+    "experimental_lazy_patch_sha256": "aea9ddaf9d4bb21b47c016fc244f4f1b19c32dc0afca69f7aad9b1c759ace4fe",
+    "project_worktree_at_measurement": "contained the experimental v2 harness/result changes; raw files record exact Mem0 source hashes"
+  },
+  "runtime": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-7.2.15-4-omarchy-x86_64-with-glibc2.44",
+    "packages_project_venv": {
+      "mem0ai": null,
+      "numpy": "2.5.5",
+      "faiss-cpu": "1.16.1",
+      "pydantic": "2.14.4",
+      "qdrant-client": "1.20.1",
+      "sentence-transformers": "5.7.0",
+      "torch": "2.16.0"
+    },
+    "mem0ai_reference_venv": {
+      "mem0ai": "2.2.1"
+    },
+    "cpu_model": "13th Gen Intel(R) Core(TM) i5-13450HX",
+    "logical_cpus": 16,
+    "memory_visible_during_inspection": "15 GiB total; 4.8 GiB available at capture (free -h)",
+    "gpu_execution": "CPU only; torch.cuda.is_available() was False",
+    "threads": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "telemetry": "MEM0_TELEMETRY=false",
+    "network": "socket.connect/connect_ex were replaced with fail-fast guards for each run; Hugging Face offline environment enabled"
+  },
+  "model": {
+    "id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "model_card_license": "Apache-2.0",
+    "dimension": 384,
+    "dtype": "float32",
+    "normalized": true,
+    "device": "cpu",
+    "weights_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "doc_embedding_prep_ms": 113492.561899,
+    "query_batch_embedding_prep_ms": 71.340369,
+    "model_load_prep_ms": 4177.299976
+  },
+  "dataset": {
+    "generator_version": "1cg-realistic-v1",
+    "seed": 1062026,
+    "records": 10000,
+    "queries": 20,
+    "query_texts": [
+      "Which database was chosen for the project's financial ledger and why?",
+      "What authentication flow protects the public API?",
+      "Which deployment platform runs the background event processor?",
+      "What timeout was changed after the gateway retry incident?",
+      "Which test framework and fixture style does the team prefer?",
+      "What is the developer's preference for pull request size and review notes?",
+      "Which API response format is used for validation errors?",
+      "What queue handles asynchronous image processing?",
+      "Which schema field stores the customer organization identifier?",
+      "What was the previous storage choice before the migration?",
+      "Which service uses Redis for short-lived session state?",
+      "What version of the runtime is pinned in the deployment container?",
+      "How does the service verify signed webhook requests?",
+      "What change fixed the daylight-saving timestamp bug?",
+      "Which monitoring signal exposed the slow database query?",
+      "What naming convention is preferred for database migrations?",
+      "Which framework is used for the internal administration endpoint?",
+      "What is the documented rollback procedure for the release?",
+      "Which dependency was removed after the compatibility issue?",
+      "How are personal preferences separated from project decisions?"
+    ],
+    "records_path": "/tmp/memorybench-1cg/memory-records.jsonl",
+    "records_sha256": "4fcb661155d80630bf7abd82a59abb33805a928068ed80d852e85d866a9e59ac",
+    "embeddings_path": "/tmp/memorybench-1cg/embeddings-10000.npz",
+    "embeddings_sha256": "ea5fbda3259e32186f8b41733f97e92aba7bb895653fef0c67ed4c51d6684d93",
+    "artifact_manifest_sha256": "fb22cb6a751ecf04132b669a5cc733fa40042b1a21f44598d2444fc9263fc8d1",
+    "scale_1000": "first 1,000 records/vectors in deterministic order",
+    "scope_layouts": "10% random user cohort and 10% lowest-global-similarity cohort selected before backend execution; 20 fixed queries",
+    "payload_size_bytes": "0, 128, 1,024, and 4,096 blob values, plus nested metadata"
+  },
+  "workload_and_timing": {
+    "top_k": 10,
+    "warmups_per_process": 20,
+    "timed_queries_per_process": 100,
+    "timed_passes": "five shuffled passes over 20 query IDs; identical seed/order across B and C",
+    "independent_processes_per_variant_per_configuration": 3,
+    "counterbalancing": "B/C order alternated by run, dataset size and scope layout",
+    "provider_boundary": "FAISS.search only; query vector list prepared before timer; ID/score extraction after timer",
+    "mem0_cached_boundary": "public Memory.search with cached all-MiniLM vectors returned by a deterministic embedder; no model inference",
+    "mem0_real_boundary": "public Memory.search including CPU all-MiniLM query inference, internal preprocessing, semantic FAISS retrieval, ranking, and Mem0 result formatting; post-call ID/score extraction excluded",
+    "construction": "FAISS init, index insert, Memory object init, and model load excluded from per-query latency and recorded separately",
+    "cold_first_query": "not reported; all 20 queries were warmed before timing",
+    "hybrid": "unavailable: FAISS keyword_search returns None; spaCy is not installed, so entity extraction is disabled",
+    "v1_status": "preserved first-pass JSON files include caller vector conversion and post-call ID/score extraction in provider timing; v2 is primary"
+  },
+  "raw_artifacts": [
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-adversarial-b-run1.json",
+      "sha256": "1e16b4139af786a16045c369d21ce6ed521586d9d09b3ae220d0d11532e25d0d",
+      "mtime_utc": "2026-12-21T16:25:35.718681+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-adversarial-b-run2.json",
+      "sha256": "47a0a4e46801140a8a6c7ae9df201537979d87bced6b7fe85c690263eb870af6",
+      "mtime_utc": "2026-12-21T16:25:36.859724+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-adversarial-b-run3.json",
+      "sha256": "058fbf741d5942f526e857d79c3ea04d4d4275c4980b6b57c19979e67d8c3706",
+      "mtime_utc": "2026-12-21T16:25:39.850239+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-adversarial-c-run1.json",
+      "sha256": "62d43ec333078074d1af8700a83314844e13534913ce50d5d0d9aa666596d685",
+      "mtime_utc": "2026-12-21T16:25:34.566251+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-adversarial-c-run2.json",
+      "sha256": "3eff37b5b76d74e379d36d1f40f35b5a18603a0b0c551e35b3709356bb4bbd3e",
+      "mtime_utc": "2026-12-21T16:25:37.781766+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-adversarial-c-run3.json",
+      "sha256": "9bbc290f53d7fdb5b79d05fe3797082dca357a59b257e84d0a701321a3048d38",
+      "mtime_utc": "2026-12-21T16:25:38.687608+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-natural-b-run1.json",
+      "sha256": "a82b899186ccfa3bce32a30e6d9b86415c19ba024c1a054d70827e9cd8e16b73",
+      "mtime_utc": "2026-12-21T16:25:28.728289+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-natural-b-run2.json",
+      "sha256": "d78c6403888999c09aa499d269d65fbe307c1a7f2332c66073c7d380e5b9b4d9",
+      "mtime_utc": "2026-12-21T16:25:31.632421+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-natural-b-run3.json",
+      "sha256": "fb0758ca40554bb3748c01ecf46eb348decee979a7d7877edbeb7a6541252bea",
+      "mtime_utc": "2026-12-21T16:25:32.790697+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-natural-c-run1.json",
+      "sha256": "3582e636acb2f6513f702c5219b3d99ba6a1b3c59d6ca5500279a5198b274f33",
+      "mtime_utc": "2026-12-21T16:25:29.605837+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-natural-c-run2.json",
+      "sha256": "e973c3ed5931469c2f5839af9de248593a0a72d1c16593d2ee83f6a5752b5a38",
+      "mtime_utc": "2026-12-21T16:25:30.476805+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-1000-natural-c-run3.json",
+      "sha256": "1d6529a4732f29898f6fb9e7919cb6b2a7638837142907135c823aaac7a3d37b",
+      "mtime_utc": "2026-12-21T16:25:33.684484+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-adversarial-b-run1.json",
+      "sha256": "5a3bca4c32b0f821d5d2754524e4d3b2d979066620d21d95d88cf2d18393089b",
+      "mtime_utc": "2026-12-21T16:26:10.364636+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-adversarial-b-run2.json",
+      "sha256": "14d19a8101e160459612ec6ab1f69a4eaba2446466c4d9589ecee4935f40d1f5",
+      "mtime_utc": "2026-12-21T16:26:20.134346+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-adversarial-b-run3.json",
+      "sha256": "373c82757542c0f8a0aa8d60319ea4cb5aa185625875f9f03ddd9d7ee1279184",
+      "mtime_utc": "2026-12-21T16:26:26.608423+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-adversarial-c-run1.json",
+      "sha256": "1e477e4312ea1e54ace00d99b8d186f567e0d70fa4bc8338c6a44c956810b95e",
+      "mtime_utc": "2026-12-21T16:26:12.017066+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-adversarial-c-run2.json",
+      "sha256": "97112e4a05a7022ef15c01619a74dca0c2450b4cf14d819468adfacbb3d6de9c",
+      "mtime_utc": "2026-12-21T16:26:13.656087+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-adversarial-c-run3.json",
+      "sha256": "fc58cf2862780ee57c99117b362b24dd7f232f1b46d880e87602a349d0d30ec1",
+      "mtime_utc": "2026-12-21T16:26:28.223709+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-natural-b-run1.json",
+      "sha256": "fbab3ea3b119fc7321c46a2e08441f3681a0686ffb7c035c8e248960bbdc7534",
+      "mtime_utc": "2026-12-21T16:25:47.738736+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-natural-b-run2.json",
+      "sha256": "aba19eabc987b1504118d4daecb6e7cb4a7a919b93e673507ab66da13fa6a40b",
+      "mtime_utc": "2026-12-21T16:25:54.123261+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-natural-b-run3.json",
+      "sha256": "4ea6d8983d9589820898f41274066330f10bb4cebea3de1a764ef80ad5d16cf0",
+      "mtime_utc": "2026-12-21T16:26:03.666998+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-natural-c-run1.json",
+      "sha256": "6e330c6385d9293b71bdae6f2a59297d917422304c5ed428819d9cfefa881794",
+      "mtime_utc": "2026-12-21T16:25:41.308895+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-natural-c-run2.json",
+      "sha256": "975cb63a6a2bdf9a4845e8ead9d661d4fe756971bf7b79ed95bf3c8611504d8d",
+      "mtime_utc": "2026-12-21T16:25:55.572502+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-cached-10000-natural-c-run3.json",
+      "sha256": "fffa69f02d6b14961c56ebb873665dbbcf816fb1fb5cb06201d7fb165d021cdd",
+      "mtime_utc": "2026-12-21T16:25:57.030362+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-adversarial-b-run1.json",
+      "sha256": "99c3f2d729f629a9a64ef50df4f56ec79daccb0134f3a2820632a05601435a71",
+      "mtime_utc": "2026-12-21T16:27:13.418708+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-adversarial-b-run2.json",
+      "sha256": "5d0398759f5a174439ffe83ce84a43fea0e96e2664d0c3361538e659076e9e3a",
+      "mtime_utc": "2026-12-21T16:27:19.275914+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-adversarial-b-run3.json",
+      "sha256": "71fa8a0d04e226d54847e73359d546d8165b1d6270c49d12a2f4bda80842db31",
+      "mtime_utc": "2026-12-21T16:27:36.198010+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-adversarial-c-run1.json",
+      "sha256": "f7b7255dc9275d1b28f5fd96808dcdac3c3c561d67ec46ed0c8083355aa1a1d0",
+      "mtime_utc": "2026-12-21T16:27:07.541161+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-adversarial-c-run2.json",
+      "sha256": "43a644ef08a6e6afec64fb4e270e3c5a28f937dca8e2f06f670fd73318799735",
+      "mtime_utc": "2026-12-21T16:27:24.785958+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-adversarial-c-run3.json",
+      "sha256": "e7853c75c3fb949ac77ce0dc6a52dca3e072ecb8e534f60e605aba220dfce1c5",
+      "mtime_utc": "2026-12-21T16:27:30.347968+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-natural-b-run1.json",
+      "sha256": "955d84bfb117e61c9924189d80cf27b465bbe68f4c0862fefe1e8e6fbfcd6646",
+      "mtime_utc": "2026-12-21T16:26:33.424482+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-natural-b-run2.json",
+      "sha256": "bd311a109346c91fb213b987c20f5e7ea5ded02324e628b13ed473e57b2cabd2",
+      "mtime_utc": "2026-12-21T16:26:50.662786+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-natural-b-run3.json",
+      "sha256": "abbc5668a3c215e8fefb6870d828f9ffa2595d2303c4139234a7b9e70045130d",
+      "mtime_utc": "2026-12-21T16:26:56.526881+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-natural-c-run1.json",
+      "sha256": "83e21f341fefdf48c83cd5fa42584e8d25cc88c0bb8c4bf8bed7fd1fbfc64a92",
+      "mtime_utc": "2026-12-21T16:26:38.929535+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-natural-c-run2.json",
+      "sha256": "0b4b06263f051a0c57cfca71d4125d7f5c632f4a33ec6095520488fce1ac3686",
+      "mtime_utc": "2026-12-21T16:26:44.458915+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-1000-natural-c-run3.json",
+      "sha256": "41c50c9ca7e6f0ef07c8df0e119fb8843f8691072aef10375271f5eb008bbee8",
+      "mtime_utc": "2026-12-21T16:27:02.006962+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-adversarial-b-run1.json",
+      "sha256": "da4af8b97ac696e7b59b05d1df24fc06ba11d038fc11186a5b74e4d115c080a2",
+      "mtime_utc": "2026-12-21T16:28:46.371071+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-adversarial-b-run2.json",
+      "sha256": "263d421c0fd224be3dcc378e169b0732a6d32d38883af4449f4e9cfdb7102f26",
+      "mtime_utc": "2026-12-21T16:29:12.134443+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-adversarial-b-run3.json",
+      "sha256": "6d17a10c2669c34491c7f0a1f9b87b7f4cd807e611a0b84f1817c5ee4b43f3f3",
+      "mtime_utc": "2026-12-21T16:29:25.055822+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-adversarial-c-run1.json",
+      "sha256": "0a2ef8b727e023c8c742a83af1ebe148d01c0716667ee22abc7f4b65194555f9",
+      "mtime_utc": "2026-12-21T16:28:52.780101+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-adversarial-c-run2.json",
+      "sha256": "21356d82f076ac2d1ae1290bf13cc54179baeb243d6df3778eb65293c2207490",
+      "mtime_utc": "2026-12-21T16:28:59.116024+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-adversarial-c-run3.json",
+      "sha256": "432942664e3ab7048debab7c554e27703a47a41608ac9149693bed8067f89c0d",
+      "mtime_utc": "2026-12-21T16:29:31.355599+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-natural-b-run1.json",
+      "sha256": "e9cf4b05cbe4cdc097a2b742439a5cea0c45cb3b30b074e8b60a55283e3a6aa2",
+      "mtime_utc": "2026-12-21T16:27:55.058206+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-natural-b-run2.json",
+      "sha256": "0147709727e5952ebd6c67d7c305de06895acaef185e9d38923689cb5615800a",
+      "mtime_utc": "2026-12-21T16:28:07.896412+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-natural-b-run3.json",
+      "sha256": "d2e625ac0b52717db5835e6adec05d83c3b4ec6bab42ae1999abd0d9d8baab53",
+      "mtime_utc": "2026-12-21T16:28:32.832450+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-natural-c-run1.json",
+      "sha256": "0deaf748f52350c4a479dffaf2dd2a662ce5bf486d11dbecc023197754e31cff",
+      "mtime_utc": "2026-12-21T16:27:42.241035+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-natural-c-run2.json",
+      "sha256": "1b4188eba76164d67fcba62101b7af496ec05240ad73a45727ecd5fcbcf26c1e",
+      "mtime_utc": "2026-12-21T16:28:13.965196+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-mem0-real-10000-natural-c-run3.json",
+      "sha256": "1ec92c1f82109fcdd62a8558c2a13609b3c814f9bd7a4c7f11e03cc3428d22bd",
+      "mtime_utc": "2026-12-21T16:28:19.991566+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-adversarial-b-run1.json",
+      "sha256": "0086e858ba6f0fed76c4cd0fa20683d27393c0f4afa91c910e7823fe350b8b14",
+      "mtime_utc": "2026-12-21T16:24:36.526907+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-adversarial-b-run2.json",
+      "sha256": "6bc208c0e741aec59f1427ed701812ff2f3007fa0608da71032c3d16058615c6",
+      "mtime_utc": "2026-12-21T16:24:37.648728+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-adversarial-b-run3.json",
+      "sha256": "e7dde2106228513670b518fe9f7b4c26063322993f08c17261b7442188f5e0c9",
+      "mtime_utc": "2026-12-21T16:24:40.522092+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-adversarial-c-run1.json",
+      "sha256": "d69de9dff625c562e2ef503a7df7abc4f9e8a0f68d6a6fb002180ec9a82b1f5a",
+      "mtime_utc": "2026-12-21T16:24:35.388986+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-adversarial-c-run2.json",
+      "sha256": "a35f290047c5059753e35074e8513da9667e7e948f84bb4dbd201818089a8d85",
+      "mtime_utc": "2026-12-21T16:24:38.514095+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-adversarial-c-run3.json",
+      "sha256": "79ff5112955e648480b05768f232b5b7951be3ada4cd9e4d9c4be3181e19d9ef",
+      "mtime_utc": "2026-12-21T16:24:39.398306+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-natural-b-run1.json",
+      "sha256": "4771f1a77eb3514a93afa369470a187a25b863024d54d9c32844820d8e010b81",
+      "mtime_utc": "2026-12-21T16:24:29.664308+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-natural-b-run2.json",
+      "sha256": "3f073a1efec785b416ecf0cf107f043fcc586cde7b1c16fa0bc25e03c155b466",
+      "mtime_utc": "2026-12-21T16:24:32.538126+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-natural-b-run3.json",
+      "sha256": "5a532987d531107010322794728a58a27252874c4eb47f11519acfbb683f6b04",
+      "mtime_utc": "2026-12-21T16:24:33.664782+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-natural-c-run1.json",
+      "sha256": "1acf65251047678d603e2203028b7150fe86c76c6858a00d87a21c4cc69ab3cf",
+      "mtime_utc": "2026-12-21T16:24:30.554037+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-natural-c-run2.json",
+      "sha256": "143336f4c65a6df1181e387c2b0a748e3deb88e9f9d31dc49273e7a839923b8c",
+      "mtime_utc": "2026-12-21T16:24:31.399271+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-natural-c-run3.json",
+      "sha256": "bc5abec1b473a0088415e81128b2ffc1e1fc528ab1a6a8ba71475eefaf4a0aa5",
+      "mtime_utc": "2026-12-21T16:24:34.522543+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-unfiltered-b-run1.json",
+      "sha256": "a44841f959a91773b338f708771c381dbab87a3b8ea522f975fa2cafd959648c",
+      "mtime_utc": "2026-12-21T16:29:32.841018+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-unfiltered-b-run2.json",
+      "sha256": "18c679d3103f6d99093206a4fac14d4108eddd6f351a7056c947d4ec8ade3f36",
+      "mtime_utc": "2026-12-21T16:29:35.349235+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-unfiltered-b-run3.json",
+      "sha256": "3a5fdc0fdd560b80843461e80975c78a5fb6e2a97b8963883b9e78258b3b6cb9",
+      "mtime_utc": "2026-12-21T16:29:36.192361+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-unfiltered-c-run1.json",
+      "sha256": "3c72f7a98a382fb3aac6f1c6555fe1f9bb6e7f3948d12e9c32097e6499f99b40",
+      "mtime_utc": "2026-12-21T16:29:33.673471+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-unfiltered-c-run2.json",
+      "sha256": "88335b202514360368dedb2cc052498995cd2bacef6a97b3b0638ad097017845",
+      "mtime_utc": "2026-12-21T16:29:34.505699+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-1000-unfiltered-c-run3.json",
+      "sha256": "a7c8f58cadc064e099b1ae706dae7602911aa4fdc3e61735588f133018e10697",
+      "mtime_utc": "2026-12-21T16:29:37.026799+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-adversarial-b-run1.json",
+      "sha256": "a228103b80b5aba9c340d7897547a5f3375d293956d21de7c70531f391819589",
+      "mtime_utc": "2026-12-21T16:25:10.200421+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-adversarial-b-run2.json",
+      "sha256": "df319faa40d727c81988b8a07874ad8a2792126e83eae285460f2a8d318e7b0d",
+      "mtime_utc": "2026-12-21T16:25:19.643730+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-adversarial-b-run3.json",
+      "sha256": "f442168dd8f91d5abbb3889f18d5b923f083e0de6553643f346923462c4ae1ed",
+      "mtime_utc": "2026-12-21T16:25:26.051724+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-adversarial-c-run1.json",
+      "sha256": "a852f714b8f843885778e8e5b1e92606b2031ab57c5091abe6a39c2ea5fcd1d3",
+      "mtime_utc": "2026-12-21T16:25:11.726366+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-adversarial-c-run2.json",
+      "sha256": "fd952afaa59a81912abecaefea8da6c80b76417583bc9ffef9ff4052ecb2181b",
+      "mtime_utc": "2026-12-21T16:25:13.251778+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-adversarial-c-run3.json",
+      "sha256": "90c90c33cd61832e56bb27ea25ee9b9f572dc1103cd17b6398297e0611a2c501",
+      "mtime_utc": "2026-12-21T16:25:27.582196+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-natural-b-run1.json",
+      "sha256": "6fad6bf9fbfc31746a2f59fd6c56b157fbf0d379b7f8157a14c82158630cd1af",
+      "mtime_utc": "2026-12-21T16:24:48.229992+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-natural-b-run2.json",
+      "sha256": "b86ed1d0b3d946de26dc5c0871a0f8d2a76ac5ca625c805c13f731ba5d589e20",
+      "mtime_utc": "2026-12-21T16:24:54.611261+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-natural-b-run3.json",
+      "sha256": "41256f251c074e7b52b7cedd6d5eab813ba44764731d91e83ef18b921b9d9905",
+      "mtime_utc": "2026-12-21T16:25:03.777258+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-natural-c-run1.json",
+      "sha256": "975c8414880105a5d5e4cb0637b7133f13262d3897a289143ff7b351f1770766",
+      "mtime_utc": "2026-12-21T16:24:41.911774+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-natural-c-run2.json",
+      "sha256": "bbbb74607a92471b02a04414907b19e623e0c7775f675b8add7a576b59ee1690",
+      "mtime_utc": "2026-12-21T16:24:56.000483+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-natural-c-run3.json",
+      "sha256": "0df4049f77fd6167ce7b8ebe4883a3f77f5fd1f57d50fe97c4973957bdb38f1c",
+      "mtime_utc": "2026-12-21T16:24:57.370507+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-unfiltered-b-run1.json",
+      "sha256": "e1e79cb1432f430cc17775fed477ae061c47a384e896fbd34e38cc6ff2c424e3",
+      "mtime_utc": "2026-12-21T16:29:39.649491+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-unfiltered-b-run2.json",
+      "sha256": "bff8c39487b3b023ac244a4b7bc26d1419499a2cbb3c81000b2cc9bd280d4dc7",
+      "mtime_utc": "2026-12-21T16:29:40.946424+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-unfiltered-b-run3.json",
+      "sha256": "00f6b6a20b8ec848af3dac699352c9ad6788e9a7088108eb05382dc1d0d4e94b",
+      "mtime_utc": "2026-12-21T16:29:44.841762+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-unfiltered-c-run1.json",
+      "sha256": "9bbd645b5be37a80551f4b3dabcf9bd2dc515c94069c6fc9d8d1090d69607259",
+      "mtime_utc": "2026-12-21T16:29:38.348355+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-unfiltered-c-run2.json",
+      "sha256": "7254e24269a4f26876485813611e03bacef7eaeaca056cd7fb80d11a84cedb2b",
+      "mtime_utc": "2026-12-21T16:29:42.250079+00:00"
+    },
+    {
+      "path": "results/phase1c/1cg2-provider-10000-unfiltered-c-run3.json",
+      "sha256": "8ced3718c1449178b09baf36574722e467e34fda831987b16a1d49969042c836",
+      "mtime_utc": "2026-12-21T16:29:43.550216+00:00"
+    }
+  ],
+  "summary_path": "results/phase1c/1cg2-summary.json",
+  "summary_sha256": "d91678221202f5757cf80aa578e4adb163c528880c348f8a14ac0646055dbf28",
+  "constraints_observed": {
+    "moss_cloud_calls": 0,
+    "paid_api_calls": 0,
+    "credit_consumption": 0,
+    "celestin_changes": 0,
+    "upstream_comments_or_prs": 0
+  }
+}

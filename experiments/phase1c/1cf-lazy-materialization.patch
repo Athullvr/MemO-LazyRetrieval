@@ -1,0 +1,49 @@
+--- a/mem0/vector_stores/faiss.py
++++ b/mem0/vector_stores/faiss.py
+@@ -422,18 +422,36 @@ class FAISS(VectorStoreBase):
+         fetch_k = (self.index.ntotal or top_k) if filters else top_k
+         scores, indices = self.index.search(query_vectors, fetch_k)
+ 
+-        results = self._parse_output(scores[0], indices[0], fetch_k)
++        if not filters:
++            return self._parse_output(scores[0], indices[0], fetch_k)
+ 
+-        if filters:
+-            filtered_results = []
+-            for result in results:
+-                if self._apply_filters(result.payload, filters):
+-                    filtered_results.append(result)
+-                    if len(filtered_results) >= top_k:
+-                        break
+-            results = filtered_results[:top_k]
++        # Preserve PR #7103's full-index candidate ranking, but defer payload
++        # copying and OutputData construction until a candidate passes filters.
++        results = []
++        for raw_score, raw_index in zip(scores[0], indices[0]):
++            if raw_index == -1:  # FAISS uses -1 for missing candidates
++                continue
+ 
+-        return results
++            index_id = int(raw_index)
++            vector_id = self.index_to_id.get(index_id)
++            if vector_id is None:
++                continue
++
++            payload = self.docstore.get(vector_id)
++            if payload is None or not self._apply_filters(payload, filters):
++                continue
++
++            payload_copy = payload.copy()
++            raw_score = float(raw_score)
++            if self.distance_strategy.lower() == "euclidean":
++                score = 1.0 / (1.0 + raw_score)
++            else:
++                score = raw_score
++            results.append(OutputData(id=vector_id, score=score, payload=payload_copy))
++            if len(results) >= top_k:
++                break
++
++        return results[:top_k]
+ 
+     def _apply_filters(self, payload: Dict, filters: Dict) -> bool:
+         """

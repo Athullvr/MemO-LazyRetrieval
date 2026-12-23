@@ -1,0 +1,64 @@
+--- a/tests/vector_stores/test_faiss.py
++++ b/tests/vector_stores/test_faiss.py
+@@ -128,50 +128,17 @@
+             assert results[1].payload == {"name": "vector2"}
+ 
+ 
+-def test_search_with_filters(faiss_instance, mock_faiss_index):
+-    # Prepare test data
+-    query_vector = [0.1, 0.2, 0.3]
+-
+-    # Setup the docstore and index_to_id mapping
+-    faiss_instance.docstore = {"id1": {"name": "vector1", "category": "A"}, "id2": {"name": "vector2", "category": "B"}}
+-    faiss_instance.index_to_id = {0: "id1", 1: "id2"}
+-
+-    # First set up the search return values
+-    search_scores = np.array([[0.9, 0.8]])
+-    search_indices = np.array([[0, 1]])
+-    mock_faiss_index.search.return_value = (search_scores, search_indices)
+-
+-    # Patch numpy.array for query vector conversion
+-    with patch("numpy.array") as mock_np_array:
+-        mock_np_array.return_value = np.array(query_vector, dtype=np.float32)
+-
+-        # Directly mock the _parse_output method to return our expected values
+-        # We're simulating that _parse_output filters to just the first result
+-        all_results = [
+-            OutputData(id="id1", score=0.9, payload={"name": "vector1", "category": "A"}),
+-            OutputData(id="id2", score=0.8, payload={"name": "vector2", "category": "B"}),
+-        ]
+-
+-        # Replace the _apply_filters method to handle our test case
+-        with patch.object(faiss_instance, "_parse_output", return_value=all_results):
+-            with patch.object(faiss_instance, "_apply_filters", side_effect=lambda p, f: p.get("category") == "A"):
+-                # Call search with filters
+-                results = faiss_instance.search(
+-                    query="test query", vectors=query_vector, top_k=2, filters={"category": "A"}
+-                )
+-
+-                # Verify numpy.array was called
+-                assert mock_np_array.called
+-
+-                # Verify index.search was called
+-                mock_faiss_index.search.assert_called_once()
+-
+-                # Verify filtered results - since we've mocked everything,
+-                # we should get just the result we want
+-                assert len(results) == 1
+-                assert results[0].id == "id1"
+-                assert results[0].score == 0.9
+-                assert results[0].payload == {"name": "vector1", "category": "A"}
++def test_search_with_filters():
++    # Exercise public behavior with a real Euclidean index, not a mocked parser.
++    with tempfile.TemporaryDirectory() as temp_dir:
++        store = FAISS(collection_name="behavior", path=temp_dir, embedding_model_dims=2, distance_strategy="euclidean")
++        payloads = [{"scope": "other"}, {"scope": "target", "nested": {"v": 1}},
++                    {"scope": "target", "nested": {"v": 2}}, {"scope": "target"}]
++        store.insert([[0, 0], [1, 0], [2, 0], [3, 0]], payloads, ["o", "a", "b", "c"])
++        rows = store.search("", [0, 0], top_k=2, filters={"scope": "target"})
++        assert [row.id for row in rows] == ["a", "b"]
++        assert [row.score for row in rows] == pytest.approx([0.5, 0.2])
++        assert [row.payload for row in rows] == payloads[1:3]
+ 
+ 
+ def test_search_with_filters_overfetch_not_truncated(faiss_instance, mock_faiss_index):

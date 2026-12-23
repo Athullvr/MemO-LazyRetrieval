@@ -1,0 +1,196 @@
+{
+  "variant": "pr7103",
+  "source_sha256": "5fd5b5190c8f94b2403d8841b58ed97b3893d8ba6754ccd14f28855a7efab7d5",
+  "tests": [
+    {
+      "name": "frozen-0",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "name": "frozen-1",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "name": "frozen-2",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "name": "frozen-3",
+      "ok": true,
+      "count": 1
+    },
+    {
+      "name": "frozen-4",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "name": "frozen-5",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "name": "frozen-6",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "name": "frozen-7",
+      "ok": true,
+      "count": 10
+    },
+    {
+      "name": "seeded-randomized",
+      "ok": true,
+      "queries": 40
+    },
+    {
+      "name": "distance-cosine",
+      "ok": true,
+      "result_types": [
+        {
+          "id": "cosine-1",
+          "score": 0.800000011920929,
+          "payload": {
+            "scope": "yes",
+            "nested": {
+              "x": 1
+            }
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        },
+        {
+          "id": "cosine-2",
+          "score": 0.0,
+          "payload": {
+            "scope": "yes",
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        },
+        {
+          "id": "cosine-3",
+          "score": -1.0,
+          "payload": {
+            "scope": "yes"
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        }
+      ]
+    },
+    {
+      "name": "distance-inner_product",
+      "ok": true,
+      "result_types": [
+        {
+          "id": "inner_product-1",
+          "score": 0.800000011920929,
+          "payload": {
+            "scope": "yes",
+            "nested": {
+              "x": 1
+            }
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        },
+        {
+          "id": "inner_product-2",
+          "score": 0.0,
+          "payload": {
+            "scope": "yes",
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        },
+        {
+          "id": "inner_product-3",
+          "score": -1.0,
+          "payload": {
+            "scope": "yes"
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        }
+      ]
+    },
+    {
+      "name": "distance-euclidean",
+      "ok": true,
+      "result_types": [
+        {
+          "id": "euclidean-1",
+          "score": 0.714285696039395,
+          "payload": {
+            "scope": "yes",
+            "nested": {
+              "x": 1
+            }
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        },
+        {
+          "id": "euclidean-2",
+          "score": 0.3333333333333333,
+          "payload": {
+            "scope": "yes",
+            "tags": [
+              "a",
+              "b"
+            ]
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        },
+        {
+          "id": "euclidean-3",
+          "score": 0.2,
+          "payload": {
+            "scope": "yes"
+          },
+          "id_type": "str",
+          "score_type": "float",
+          "payload_type": "dict"
+        }
+      ]
+    },
+    {
+      "name": "empty-collection-invalid-faiss-index",
+      "ok": true
+    },
+    {
+      "name": "empty-payload-list-topk",
+      "ok": true
+    },
+    {
+      "name": "insert-update-reopen-delete",
+      "ok": true
+    },
+    {
+      "name": "missing-mapping-payload",
+      "ok": true
+    }
+  ]
+}

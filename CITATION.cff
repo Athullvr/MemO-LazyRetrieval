@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this research software when using its materials."
+type: software
+title: "Optimizing Filtered Retrieval in Mem0: An Experimental Study of Lazy Result Materialization in FAISS"
+authors:
+  - family-names: V.R.
+    given-names: Athul
+identifiers:
+  - type: other
+    value: memo-LazyRetrieval
+    description: Project name
