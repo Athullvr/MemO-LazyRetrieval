@@ -121,7 +121,13 @@ def build_payloads(
     raise ValueError(f"Unknown payload_mode: {payload_mode}")
 
 
-def exact_expected_general(vectors: np.ndarray, qvectors: np.ndarray, target_mask: np.ndarray, top_k: int):
+def exact_expected_general(
+    vectors: np.ndarray,
+    qvectors: np.ndarray,
+    target_mask: np.ndarray,
+    top_k: int,
+    min_score: float | None = None,
+):
     result = []
     eligible = np.flatnonzero(target_mask)
     for q in qvectors:
@@ -129,8 +135,14 @@ def exact_expected_general(vectors: np.ndarray, qvectors: np.ndarray, target_mas
             result.append(([], []))
             continue
         sims = vectors @ q
-        k_eff = min(top_k, len(eligible))
-        order = eligible[np.argsort(-sims[eligible], kind="stable")[:k_eff]]
+        cand = eligible
+        if min_score is not None:
+            cand = cand[sims[cand] >= min_score]
+        if len(cand) == 0:
+            result.append(([], []))
+            continue
+        k_eff = min(top_k, len(cand))
+        order = cand[np.argsort(-sims[cand], kind="stable")[:k_eff]]
         result.append((order.tolist(), sims[order].astype(float).tolist()))
     return result
 
@@ -149,7 +161,7 @@ def check_oracle(
 ) -> tuple[bool, bool]:
     """Verify IDs/order against exact NumPy oracle allowing float32 tie swaps (<= 1e-6)."""
     wanted = [ids[i] for i in exp_idx]
-    expected_count = min(top_k, int(target_mask.sum()))
+    expected_count = len(exp_idx)
     if expected_count == 0:
         return len(got_ids) == 0, False
     if got_ids == wanted:
@@ -198,7 +210,9 @@ def run_benchmark(args: argparse.Namespace) -> None:
     ids = [r["id"] for r in records]
     id_to_index = {v: i for i, v in enumerate(ids)}
     qvector_lists = [v.tolist() for v in qvectors]
-    expected = exact_expected_general(vectors, qvectors, effective_target, args.top_k)
+    # Mem0 Memory.search enforces 0 <= threshold <= 1; we call it with threshold=0.0.
+    min_score = 0.0 if args.mode == "mem0-real" else None
+    expected = exact_expected_general(vectors, qvectors, effective_target, args.top_k, min_score=min_score)
 
     import mem0.vector_stores.faiss as faiss_mod
 
