@@ -44,7 +44,7 @@ In a separate 10k natural allocation probe, result-object constructions fell fro
 
 Across 4,200 timed retrieval calls per variant, the recorded oracle checks passed and no paired result-order or score differences were observed. Boundary-score ties were treated as equivalent against the independent filtered NumPy oracle; this does not establish semantic relevance.
 
-The contribution package reports 40/40 revised focused tests per variant: 37 upstream-module tests, including a real-index behavioral replacement, plus three additional tests. The final 40/40 console output was not independently preserved. The unchanged lazy variant had one failure in a test that mocks the private `_parse_output` helper; the replacement tests public behavior. Async and metadata test timeouts remain unresolved, and comprehensive upstream compatibility is not established. See [upstream status](docs/UPSTREAM_CONTRIBUTION.md).
+The local research notes report 40/40 revised focused tests per variant: 37 upstream-module tests, including a real-index behavioral replacement, plus three additional tests. The final 40/40 console output was not independently preserved. The unchanged lazy variant had one failure in a test that mocks the private `_parse_output` helper; the replacement tests public behavior. Async and metadata test timeouts remain unresolved, and comprehensive upstream compatibility is not established. See [upstream status](docs/UPSTREAM_CONTRIBUTION.md).
 
 ## Method and reproduction
 
@@ -76,6 +76,6 @@ An initial discussion comment has been posted on PR #7103. No separate upstream 
 
 ## Citation, licensing, and AI assistance
 
-Use [CITATION.cff](CITATION.cff) to cite the software and its research title. Apache-2.0 is proposed for eligible original code pending the author’s approval and ownership confirmation; no original-project license is granted by this draft. Mem0-derived patches are subject to upstream Apache-2.0 terms and applicable notices; dependencies and model artifacts have their own terms. See [third-party notices](docs/THIRD_PARTY_NOTICES.md).
+Use [CITATION.cff](CITATION.cff) to cite the software and its research title. Original project materials that Athul V.R. owns and is authorized to license are offered under [Apache-2.0](LICENSE). Mem0-derived patches are subject to upstream Apache-2.0 terms and applicable notices; dependencies and model artifacts have their own terms. See [third-party notices](docs/THIRD_PARTY_NOTICES.md).
 
 Codex AI assistance was used for portions of the experimental code, tests, benchmark tooling, and documentation. Human review and independent verification remain necessary.
