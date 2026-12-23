@@ -9,6 +9,7 @@ summaries. Repeated requests within the same process are NEVER treated as IID.
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import statistics
@@ -202,12 +203,28 @@ def analyze_gc_events(diag_runs: list[dict]) -> list[dict]:
     return summaries
 
 
+def load_json_any(path: Path) -> dict:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as fh:
+            return json.load(fh)
+    return json.loads(path.read_text())
+
+
+def list_json_files(directory: Path) -> list[Path]:
+    if not directory.exists():
+        return []
+    gz = sorted(directory.glob("*.json.gz"))
+    if gz:
+        return gz
+    return sorted(directory.glob("*.json"))
+
+
 def main():
-    raw_files = sorted(RAW_DIR.glob("*.json"))
+    raw_files = list_json_files(RAW_DIR)
     grouped: dict[tuple, list[dict]] = defaultdict(list)
     total_measured_calls = 0
     for p in raw_files:
-        d = json.loads(p.read_text())
+        d = load_json_any(p)
         key = (d["mode"], d["size"], d["layout"], d["filter_mode"], d["variant"])
         grouped[key].append(d)
         total_measured_calls += len(d["calls"])
@@ -277,8 +294,8 @@ def main():
         comparisons[cfg_id] = comp
 
     # Diagnostics summary
-    diag_files = sorted(DIAG_DIR.glob("*.json")) if DIAG_DIR.exists() else []
-    diag_runs = [json.loads(p.read_text()) for p in diag_files]
+    diag_files = list_json_files(DIAG_DIR)
+    diag_runs = [load_json_any(p) for p in diag_files]
     diag_summary = analyze_gc_events(diag_runs)
 
     # Stage diagnostics summary
@@ -333,11 +350,13 @@ def main():
         "diagnostics_gc": diag_summary,
         "stage_diagnostics": stage_summary,
         "statistical_notes": (
-            "Primary uncertainty intervals use paired Student-t and paired log-ratio Student-t "
-            "over N=5 independent process-level summary statistics (df=4, t_crit=2.776). "
+            "Primary uncertainty intervals use paired Student-t (differences) and paired log-ratio Student-t "
+            "(geometric-mean speedups) over N=5 independent process-level summary statistics (df=4, t_crit=2.776). "
             "Repeated calls within one process are NOT treated as independent observations. "
-            "With N=5 processes, intervals are wide and assume approximate normality of paired "
-            "differences (or log-ratios); they are descriptive evidence, not asymptotic guarantees."
+            "Pooled percentile ratios are reported separately as descriptive aggregates and differ slightly from "
+            "paired process-level geometric means. With N=5 processes, statistical power is limited, intervals "
+            "assume approximate normality of paired differences or log-ratios without multiplicity adjustment "
+            "across configurations/metrics, and results are descriptive single-host evidence rather than asymptotic guarantees."
         ),
     }
     OUT_SUMMARY.write_text(json.dumps(summary, indent=2) + "\n")

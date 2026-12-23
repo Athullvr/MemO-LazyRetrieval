@@ -7014,5 +7014,5 @@
       "pearson_r_total_vs_10th_rank": 0.9382803476241357
     }
   ],
-  "statistical_notes": "Primary uncertainty intervals use paired Student-t and paired log-ratio Student-t over N=5 independent process-level summary statistics (df=4, t_crit=2.776). Repeated calls within one process are NOT treated as independent observations. With N=5 processes, intervals are wide and assume approximate normality of paired differences (or log-ratios); they are descriptive evidence, not asymptotic guarantees."
+  "statistical_notes": "Primary uncertainty intervals use paired Student-t (differences) and paired log-ratio Student-t (geometric-mean speedups) over N=5 independent process-level summary statistics (df=4, t_crit=2.776). Repeated calls within one process are NOT treated as independent observations. Pooled percentile ratios are reported separately as descriptive aggregates and differ slightly from paired process-level geometric means. With N=5 processes, statistical power is limited, intervals assume approximate normality of paired differences or log-ratios without multiplicity adjustment across configurations/metrics, and results are descriptive single-host evidence rather than asymptotic guarantees."
 }
